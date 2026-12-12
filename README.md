@@ -1,8 +1,16 @@
 # FlowTask
 
-Dashboard Front-End para gestão de projetos, tarefas e equipes, desenvolvido para simular o fluxo de trabalho de uma equipe de tecnologia com diferentes níveis de acesso.
+Dashboard de projetos, tarefas e equipes com Kanban e fluxo de revisão por perfis demonstrativos.
 
-> Projeto idealizado e desenvolvido por **Cauã Rodolpho**, com foco em React, TypeScript, organização de regras de negócio, responsividade e experiência do usuário.
+**Estado:** demonstração front-end; persistência no navegador.
+
+[**Demonstração**](https://flowstack-ivory.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+
+## O projeto
+
+O FlowTask foi criado para representar um cenário próximo ao cotidiano de uma equipe de desenvolvimento. Projetos, tarefas, revisões, notificações e indicadores compartilham a mesma fonte de dados, permitindo acompanhar o trabalho da equipe por diferentes perspectivas.
+
+A aplicação funciona inteiramente no navegador. Nesta versão, os dados são demonstrativos e permanecem salvos no `localStorage`, sem exigir cadastro, API ou banco de dados.
 
 ## Demonstração
 
@@ -12,13 +20,7 @@ Dashboard Front-End para gestão de projetos, tarefas e equipes, desenvolvido pa
 
 Na tela de login, é possível selecionar uma conta demonstrativa e explorar as permissões de cada perfil.
 
-## Sobre o projeto
-
-O FlowTask foi criado para representar um cenário próximo ao cotidiano de uma equipe de desenvolvimento. Projetos, tarefas, revisões, notificações e indicadores compartilham a mesma fonte de dados, permitindo acompanhar o trabalho da equipe por diferentes perspectivas.
-
-A aplicação funciona inteiramente no navegador. Nesta versão, os dados são demonstrativos e permanecem salvos no `localStorage`, sem exigir cadastro, API ou banco de dados.
-
-## Principais funcionalidades
+## Funcionalidades
 
 - Quadro Kanban com tarefas a fazer, em andamento, em revisão e concluídas.
 - Criação e acompanhamento de projetos e tarefas.
@@ -42,7 +44,7 @@ A aplicação funciona inteiramente no navegador. Nesta versão, os dados são d
 
 O Desenvolvedor Júnior não conclui uma tarefa diretamente. A entrega é encaminhada para revisão, e o Tech Lead ou o Administrador pode aprová-la ou solicitar ajustes. Essa regra torna a demonstração mais próxima de um fluxo real de trabalho.
 
-## Tecnologias utilizadas
+## Tecnologias e decisões
 
 | Tecnologia | Aplicação no projeto |
 | --- | --- |
@@ -56,24 +58,7 @@ O Desenvolvedor Júnior não conclui uma tarefa diretamente. A entrega é encami
 | Lucide React | Ícones da aplicação |
 | LocalStorage | Persistência local sem necessidade de backend |
 
-## Organização do projeto
-
-```text
-app/                       entrada da aplicação e estilos globais
-src/application/           composição principal do FlowTask
-src/components/            componentes compartilhados
-src/data/                  dados usados na demonstração
-src/features/              telas organizadas por funcionalidade
-src/hooks/                 hooks de estado, foco e animação
-src/lib/                   regras, validações e persistência
-src/styles/                tokens, temas e responsividade
-src/types/                 tipos do domínio
-components/ui/             componentes de interface reutilizados
-```
-
-As regras de permissões, mudanças de status, notificações e cálculos ficam separadas dos componentes visuais. Essa organização reduz duplicações e mantém o mesmo comportamento em diferentes telas.
-
-## Decisões técnicas e soluções
+## Arquitetura e decisões
 
 ### Permissões por perfil
 
@@ -91,17 +76,7 @@ O estado da aplicação é mantido no `localStorage`, permitindo testar todo o f
 
 Kanban, relatórios e calendário concentram bastante informação. Para preservar a leitura em telas menores, a navegação, a ordem dos conteúdos, as áreas de rolagem e os tamanhos dos elementos são reorganizados conforme a largura disponível.
 
-## Processo de desenvolvimento
-
-O projeto começou pela definição dos perfis e das responsabilidades de cada pessoa dentro da equipe. Em seguida, estruturei o fluxo das tarefas, os estados de revisão e as regras que conectam Kanban, calendário, relatórios e notificações.
-
-Durante o desenvolvimento, validei os fluxos diretamente na interface e adaptei a experiência para diferentes tamanhos de tela. As decisões de arquitetura, funcionalidades, design e comportamento foram tomadas de acordo com o objetivo do projeto e revisadas durante a implementação.
-
-### Inteligência artificial como ferramenta de apoio
-
-Utilizei ferramentas de inteligência artificial de maneira complementar para pesquisar alternativas, revisar trechos de código e apoiar a investigação de problemas. A concepção do projeto, a definição das funcionalidades, as decisões técnicas, a implementação e a validação final foram conduzidas por mim. As sugestões recebidas foram analisadas, testadas e adaptadas antes de serem incorporadas.
-
-## Executando localmente
+## Executar localmente
 
 É necessário ter o Node.js 22 ou superior e o pnpm instalados.
 
@@ -121,13 +96,44 @@ pnpm format:check
 pnpm build
 ```
 
+## Organização do código
+
+```text
+app/                       entrada da aplicação e estilos globais
+src/application/           composição principal do FlowTask
+src/components/            componentes compartilhados
+src/data/                  dados usados na demonstração
+src/features/              telas organizadas por funcionalidade
+src/hooks/                 hooks de estado, foco e animação
+src/lib/                   regras, validações e persistência
+src/styles/                tokens, temas e responsividade
+src/types/                 tipos do domínio
+components/ui/             componentes de interface reutilizados
+```
+
+As regras de permissões, mudanças de status, notificações e cálculos ficam separadas dos componentes visuais. Essa organização reduz duplicações e mantém o mesmo comportamento em diferentes telas.
+
+## Validação e limites
+
+Os scripts consultados incluem tipos, lint, formatação e build. Não há script `test` na raiz consultada. Os fluxos manuais descritos no histórico não equivalem a testes automatizados ou autorização segura no servidor. Esta alteração de README não executou novas suítes do aplicativo.
+
 ## Escopo atual
 
 O FlowTask é uma demonstração Front-End. O login seleciona perfis fictícios, as permissões são simuladas no navegador e os dados não são sincronizados entre dispositivos. Essa escolha mantém o foco em interface, regras de interação, organização do código e experiência do usuário.
 
 Em uma aplicação de produção, autenticação, autorização e persistência precisariam ser validadas por um servidor.
 
-## Possíveis evoluções
+## Minha contribuição e aprendizados
+
+O projeto começou pela definição dos perfis e das responsabilidades de cada pessoa dentro da equipe. Em seguida, estruturei o fluxo das tarefas, os estados de revisão e as regras que conectam Kanban, calendário, relatórios e notificações.
+
+Durante o desenvolvimento, validei os fluxos diretamente na interface e adaptei a experiência para diferentes tamanhos de tela. As decisões de arquitetura, funcionalidades, design e comportamento foram tomadas de acordo com o objetivo do projeto e revisadas durante a implementação.
+
+### Inteligência artificial como ferramenta de apoio
+
+Utilizei ferramentas de inteligência artificial de maneira complementar para pesquisar alternativas, revisar trechos de código e apoiar a investigação de problemas. A concepção do projeto, a definição das funcionalidades, as decisões técnicas, a implementação e a validação final foram conduzidas por mim. As sugestões recebidas foram analisadas, testadas e adaptadas antes de serem incorporadas.
+
+## Próximos passos
 
 - Criar uma API para projetos, tarefas e usuários.
 - Implementar autenticação e autorização no servidor.
@@ -135,11 +141,10 @@ Em uma aplicação de produção, autenticação, autorização e persistência 
 - Criar testes automatizados para os fluxos principais.
 - Adicionar insights opcionais com inteligência artificial.
 
-## Autor
+## Autor e uso
 
-Desenvolvido por **Cauã Rodolpho**, estudante de Análise e Desenvolvimento de Sistemas com foco em desenvolvimento Front-End.
+**Cauã Rodolpho** · Desenvolvedor Front-End
 
-- [GitHub](https://github.com/CauaRodolpho)
-- [LinkedIn](https://www.linkedin.com/in/cauã-rodolpho/)
-- [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
 
+Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
