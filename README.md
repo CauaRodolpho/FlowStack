@@ -6,6 +6,8 @@ Dashboard de projetos, tarefas e equipes com Kanban e fluxo de revisão por perf
 
 [**Demonstração**](https://flowstack-ivory.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
+![Painel do FlowTask para gestão de projetos e tarefas](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/flowtask-dashboard.webp)
+
 ## O projeto
 
 O FlowTask foi criado para representar um cenário próximo ao cotidiano de uma equipe de desenvolvimento. Projetos, tarefas, revisões, notificações e indicadores compartilham a mesma fonte de dados, permitindo acompanhar o trabalho da equipe por diferentes perspectivas.
@@ -140,6 +142,10 @@ Utilizei ferramentas de inteligência artificial de maneira complementar para pe
 - Adicionar persistência em banco de dados.
 - Criar testes automatizados para os fluxos principais.
 - Adicionar insights opcionais com inteligência artificial.
+
+## Capturas complementares
+
+![Relatórios do FlowTask](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/flowtask-relatorios.webp)
 
 ## Autor e uso
 
