@@ -4,7 +4,7 @@ Dashboard de projetos, tarefas e equipes com Kanban e fluxo de revisão por perf
 
 **Estado:** demonstração front-end; persistência no navegador.
 
-[**Demonstração**](https://flowstack-ivory.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://flowstack-ivory.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Painel do FlowTask para gestão de projetos e tarefas](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/flowtask-dashboard.webp)
 
@@ -38,27 +38,27 @@ Na tela de login, é possível selecionar uma conta demonstrativa e explorar as 
 
 ## Perfis demonstrativos
 
-| Perfil | Permissões principais |
-| --- | --- |
-| Desenvolvedor Júnior | Atualiza as próprias tarefas e envia entregas para revisão. |
-| Tech Lead | Cria projetos e tarefas, revisa entregas e acompanha integrantes Júnior. |
-| Administrador | Possui acesso completo à equipe, aos projetos e às configurações. |
+| Perfil               | Permissões principais                                                    |
+| -------------------- | ------------------------------------------------------------------------ |
+| Desenvolvedor Júnior | Atualiza as próprias tarefas e envia entregas para revisão.              |
+| Tech Lead            | Cria projetos e tarefas, revisa entregas e acompanha integrantes Júnior. |
+| Administrador        | Possui acesso completo à equipe, aos projetos e às configurações.        |
 
 O Desenvolvedor Júnior não conclui uma tarefa diretamente. A entrega é encaminhada para revisão, e o Tech Lead ou o Administrador pode aprová-la ou solicitar ajustes. Essa regra torna a demonstração mais próxima de um fluxo real de trabalho.
 
 ## Tecnologias e decisões
 
-| Tecnologia | Aplicação no projeto |
-| --- | --- |
-| React | Construção das telas e dos componentes reutilizáveis |
-| TypeScript | Tipagem dos dados, permissões e regras do domínio |
-| Next.js e Vinext | Estrutura da aplicação e geração do build |
-| Tailwind CSS | Estilos, temas e responsividade |
-| Radix UI | Base acessível para componentes interativos |
-| Zod | Validação dos dados importados |
-| GSAP | Animações e transições da interface |
-| Lucide React | Ícones da aplicação |
-| LocalStorage | Persistência local sem necessidade de backend |
+| Tecnologia       | Aplicação no projeto                                 |
+| ---------------- | ---------------------------------------------------- |
+| React            | Construção das telas e dos componentes reutilizáveis |
+| TypeScript       | Tipagem dos dados, permissões e regras do domínio    |
+| Next.js e Vinext | Estrutura da aplicação e geração do build            |
+| Tailwind CSS     | Estilos, temas e responsividade                      |
+| Radix UI         | Base acessível para componentes interativos          |
+| Zod              | Validação dos dados importados                       |
+| GSAP             | Animações e transições da interface                  |
+| Lucide React     | Ícones da aplicação                                  |
+| LocalStorage     | Persistência local sem necessidade de backend        |
 
 ## Arquitetura e decisões
 
@@ -125,6 +125,10 @@ O FlowTask é uma demonstração Front-End. O login seleciona perfis fictícios,
 
 Em uma aplicação de produção, autenticação, autorização e persistência precisariam ser validadas por um servidor.
 
+## Revisão e evolução
+
+A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
+
 ## Minha contribuição e aprendizados
 
 O projeto começou pela definição dos perfis e das responsabilidades de cada pessoa dentro da equipe. Em seguida, estruturei o fluxo das tarefas, os estados de revisão e as regras que conectam Kanban, calendário, relatórios e notificações.
@@ -137,11 +141,9 @@ Utilizei ferramentas de inteligência artificial de maneira complementar para pe
 
 ## Próximos passos
 
-- Criar uma API para projetos, tarefas e usuários.
-- Implementar autenticação e autorização no servidor.
-- Adicionar persistência em banco de dados.
-- Criar testes automatizados para os fluxos principais.
-- Adicionar insights opcionais com inteligência artificial.
+Explicar o alcance dos indicadores e renovar a demonstração, mantendo honestidade sobre persistência e permissões locais.
+
+A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Capturas complementares
 
