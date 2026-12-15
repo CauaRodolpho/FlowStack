@@ -227,7 +227,7 @@ export function TeamView({
         open={!!editing}
         onOpenChange={(open) => !open && setEditing(null)}
       >
-        <DialogContent className="team-edit-dialog border-white/10 bg-[#111827] text-white">
+        <DialogContent className="team-edit-dialog border-white/10 bg-ds-dialog text-white">
           <DialogHeader>
             <DialogTitle>Gerenciar integrante</DialogTitle>
           </DialogHeader>
@@ -319,7 +319,7 @@ export function TeamView({
         </DialogContent>
       </Dialog>
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent className="team-create-dialog border-white/10 bg-[#111827] text-white">
+        <DialogContent className="team-create-dialog border-white/10 bg-ds-dialog text-white">
           <DialogHeader>
             <DialogTitle>Adicionar integrante</DialogTitle>
           </DialogHeader>

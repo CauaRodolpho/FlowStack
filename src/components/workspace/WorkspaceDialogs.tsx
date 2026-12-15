@@ -55,7 +55,7 @@ export function CreateTaskDialog({
           <Plus size={17} /> Nova tarefa
         </Button>
       </DialogTrigger>
-      <DialogContent className="border-white/10 bg-[#111827] text-white">
+      <DialogContent className="border-white/10 bg-ds-dialog text-white">
         <DialogHeader>
           <DialogTitle>Nova tarefa</DialogTitle>
         </DialogHeader>
@@ -149,7 +149,7 @@ export function CreateProjectDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-white/10 bg-[#111827] text-white">
+      <DialogContent className="border-white/10 bg-ds-dialog text-white">
         <DialogHeader>
           <DialogTitle>Novo projeto</DialogTitle>
         </DialogHeader>
@@ -231,7 +231,7 @@ export function FocusDialog({
   const time = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   return (
     <Dialog open={!!task} onOpenChange={onOpenChange}>
-      <DialogContent className="focus-dialog border-white/10 bg-[#0d1523] text-white">
+      <DialogContent className="focus-dialog border-white/10 bg-ds-focus-dialog text-white">
         <DialogHeader>
           <DialogTitle>Modo Foco</DialogTitle>
         </DialogHeader>
@@ -281,7 +281,7 @@ export function NotificationsDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-white/10 bg-[#111827] text-white">
+      <DialogContent className="border-white/10 bg-ds-dialog text-white">
         <DialogHeader>
           <div className="notification-head">
             <DialogTitle>Notificações automáticas</DialogTitle>
@@ -357,7 +357,7 @@ export function ProfileDialog({
         : "Controle completo de projetos, tarefas, dados e configurações.";
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-white/10 bg-[#111827] text-white">
+      <DialogContent className="border-white/10 bg-ds-dialog text-white">
         <DialogHeader>
           <DialogTitle>Perfil demonstrativo</DialogTitle>
         </DialogHeader>

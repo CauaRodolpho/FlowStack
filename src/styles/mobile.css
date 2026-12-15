@@ -216,8 +216,8 @@
   }
 
   .mobile-calendar-grid button.selected i {
-    background: rgb(255 255 255 / 18%);
-    color: #fff;
+    background: var(--ds-tone-338);
+    color: var(--ds-tone-005);
   }
 
   .mobile-day-tasks {

@@ -13,12 +13,12 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #77849a;
+  color: var(--ds-tone-138);
   cursor: pointer;
 }
 .member-menu-button:hover {
-  color: #fff;
-  background: #ffffff0b;
+  color: var(--ds-tone-005);
+  background: var(--ds-tone-249);
 }
 .member-menu {
   position: absolute;
@@ -28,10 +28,10 @@
   display: grid;
   width: 190px;
   padding: 6px;
-  border: 1px solid #ffffff17;
+  border: 1px solid var(--ds-tone-303);
   border-radius: 10px;
-  background: #111a29;
-  box-shadow: 0 16px 35px #0007;
+  background: var(--ds-tone-304);
+  box-shadow: 0 16px 35px var(--ds-tone-305);
 }
 .member-menu button {
   min-height: 38px;
@@ -39,20 +39,20 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #dbe1eb;
+  color: var(--ds-tone-306);
   text-align: left;
   font-size: 0.8rem;
   cursor: pointer;
 }
 .member-menu button:hover:not(:disabled) {
-  background: #ffffff0a;
+  background: var(--ds-tone-152);
 }
 .member-menu button:disabled {
-  color: #687386;
+  color: var(--ds-tone-307);
   cursor: not-allowed;
 }
 .member-menu .member-remove {
-  color: #ff7182;
+  color: var(--ds-tone-142);
 }
 .access-badge {
   display: inline-flex;
@@ -63,43 +63,43 @@
   font-weight: 700;
 }
 .access-junior {
-  color: #73a8ff;
-  background: #4387ff18;
+  color: var(--ds-tone-308);
+  background: var(--ds-tone-309);
 }
 .access-lead {
-  color: #b3a7ff;
-  background: #7865fc18;
+  color: var(--ds-tone-310);
+  background: var(--ds-tone-311);
 }
 .access-admin {
-  color: #ff8492;
-  background: #e5485d18;
+  color: var(--ds-tone-106);
+  background: var(--ds-tone-141);
 }
 .member-edit-head {
   display: flex;
   align-items: center;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #ffffff0e;
+  border-bottom: 1px solid var(--ds-tone-121);
 }
 .member-edit-head p {
   margin: 3px 0 0;
-  color: #8d99ad;
+  color: var(--ds-tone-149);
   font-size: 0.8rem;
 }
 .hierarchy-note {
   display: flex;
   gap: 9px;
   padding: 12px;
-  border: 1px solid #7865fc25;
+  border: 1px solid var(--ds-tone-312);
   border-radius: 9px;
-  background: #7865fc0d;
-  color: #a9b3c5;
+  background: var(--ds-tone-313);
+  color: var(--ds-tone-314);
   font-size: 0.8rem;
   line-height: 1.45;
 }
 .hierarchy-note svg {
   flex: 0 0 auto;
-  color: #9f92ff;
+  color: var(--ds-tone-315);
 }
 
 /* Contraste reforçado em alertas vermelhos no tema claro */
@@ -110,43 +110,43 @@
 .light .priority-alta,
 .light .blocked-label,
 .light .access-admin {
-  color: #9f2033 !important;
+  color: var(--ds-tone-316) !important;
 }
 .light .metric-icon.red,
 .light .priority-alta,
 .light .blocked-label,
 .light .access-admin {
-  background: #d93a5014 !important;
+  background: var(--ds-tone-317) !important;
 }
 .light .review-waiting {
-  color: #76500d;
-  background: #f2b5521c;
-  border-color: #a66b1538;
+  color: var(--ds-tone-318);
+  background: var(--ds-tone-319);
+  border-color: var(--ds-tone-320);
 }
 .light .member-menu {
-  border-color: #17203318;
-  background: #fff;
-  box-shadow: 0 16px 35px #1720331c;
+  border-color: var(--ds-tone-218);
+  background: var(--ds-tone-005);
+  box-shadow: 0 16px 35px var(--ds-tone-169);
 }
 .light .member-menu button {
-  color: #243147;
+  color: var(--ds-tone-321);
 }
 .light .member-menu button:disabled {
-  color: #98a1af;
+  color: var(--ds-tone-322);
 }
 .light .member-menu .member-remove {
-  color: #a51f35;
+  color: var(--ds-tone-323);
 }
 .light .member-menu-button:hover {
-  color: #172033;
-  background: #1720330a;
+  color: var(--ds-tone-164);
+  background: var(--ds-tone-279);
 }
 .light .member-edit-head {
-  border-color: #17203312;
+  border-color: var(--ds-tone-171);
 }
 .light .member-edit-head p,
 .light .hierarchy-note {
-  color: #4f5d72;
+  color: var(--ds-tone-294);
 }
 
 /* Calendário sem dias escondidos no celular */
@@ -157,18 +157,18 @@
 
 /* Contraste das visualizações no tema claro */
 .light .rule-insight {
-  background: #fff3f5 !important;
-  border-color: #d93a5038 !important;
-  color: #b4233d !important;
+  background: var(--ds-tone-324) !important;
+  border-color: var(--ds-tone-325) !important;
+  color: var(--ds-tone-326) !important;
 }
 .light .rule-insight strong {
-  color: #9f2033 !important;
+  color: var(--ds-tone-316) !important;
 }
 .light .rule-insight p {
-  color: #4f5d72 !important;
+  color: var(--ds-tone-294) !important;
 }
 .light .rule-insight svg {
-  color: #d93a50 !important;
+  color: var(--ds-tone-327) !important;
 }
 
 /* Cadastro de integrantes */
@@ -179,34 +179,34 @@
   gap: 16px;
   margin-bottom: 15px;
   padding: 13px 15px;
-  border: 1px solid #ffffff0d;
+  border: 1px solid var(--ds-tone-015);
   border-radius: 11px;
-  background: #101a2b;
+  background: var(--ds-tone-328);
 }
 .team-toolbar p {
   margin: 0;
-  color: #8c99ad;
+  color: var(--ds-tone-329);
   font-size: 0.83rem;
 }
 .team-toolbar button {
   flex: 0 0 auto;
-  background: #e5485d;
+  background: var(--ds-tone-004);
 }
 .create-member-intro {
   display: flex;
   align-items: center;
   gap: 11px;
   padding: 12px;
-  border: 1px solid #ffffff0e;
+  border: 1px solid var(--ds-tone-121);
   border-radius: 9px;
-  background: #ffffff05;
+  background: var(--ds-tone-115);
 }
 .create-member-intro svg {
-  color: #ff7182;
+  color: var(--ds-tone-142);
 }
 .create-member-intro p {
   margin: 3px 0 0;
-  color: #8c99ad;
+  color: var(--ds-tone-329);
   font-size: 0.78rem;
 }
 .project-access-list {
@@ -214,12 +214,12 @@
   gap: 8px;
   margin: 0;
   padding: 12px;
-  border: 1px solid #ffffff12;
+  border: 1px solid var(--ds-tone-012);
   border-radius: 9px;
 }
 .project-access-list legend {
   padding: 0 5px;
-  color: #aab4c8;
+  color: var(--ds-tone-111);
   font-size: 0.85rem;
 }
 .project-access-list label {
@@ -228,22 +228,22 @@
   align-items: center;
   gap: 9px;
   min-height: 32px;
-  color: #dce2eb;
+  color: var(--ds-tone-330);
   font-size: 0.83rem;
 }
 .project-access-list input {
   width: 17px;
   height: 17px;
-  accent-color: #e5485d;
+  accent-color: var(--ds-tone-004);
 }
 .admin-warning {
   display: flex;
   gap: 9px;
   padding: 11px;
-  border: 1px solid #e5485d35;
+  border: 1px solid var(--ds-tone-104);
   border-radius: 9px;
-  background: #e5485d10;
-  color: #ff9aa5;
+  background: var(--ds-tone-331);
+  color: var(--ds-tone-332);
   font-size: 0.8rem;
   line-height: 1.45;
 }
@@ -251,29 +251,29 @@
   flex: 0 0 auto;
 }
 .light .team-toolbar {
-  background: #fff;
-  border-color: #17203312;
+  background: var(--ds-tone-005);
+  border-color: var(--ds-tone-171);
 }
 .light .team-toolbar p,
 .light .create-member-intro p {
-  color: #536176;
+  color: var(--ds-tone-263);
 }
 .light .create-member-intro {
-  background: #f6f8fb;
-  border-color: #17203312;
+  background: var(--ds-tone-333);
+  border-color: var(--ds-tone-171);
 }
 .light .project-access-list {
-  border-color: #17203318;
+  border-color: var(--ds-tone-218);
 }
 .light .project-access-list legend {
-  color: #344054;
+  color: var(--ds-tone-334);
 }
 .light .project-access-list label {
-  color: #29364a;
+  color: var(--ds-tone-335);
 }
 .light .admin-warning {
-  color: #9f2033;
-  background: #d93a5010;
+  color: var(--ds-tone-316);
+  background: var(--ds-tone-336);
 }
 @media (max-width: 560px) {
   .team-toolbar {
@@ -623,7 +623,7 @@ button:disabled {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 20px 60px #00000014;
+  box-shadow: 0 20px 60px var(--ds-tone-337);
 }
 .auth-card:before {
   opacity: 0.35;

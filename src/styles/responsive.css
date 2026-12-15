@@ -6,14 +6,14 @@
   display: none;
   margin: 0;
   padding: 9px 16px;
-  color: #7f8ba0;
+  color: var(--ds-tone-297);
   font-size: 0.75rem;
   line-height: 1.35;
-  border-bottom: 1px solid #ffffff0b;
+  border-bottom: 1px solid var(--ds-tone-249);
 }
 .light .mobile-scroll-hint {
-  color: #5f6d82;
-  border-color: #17203310;
+  color: var(--ds-tone-339);
+  border-color: var(--ds-tone-178);
 }
 [data-slot="dialog-content"] {
   max-height: calc(100dvh - 24px);
@@ -44,12 +44,12 @@
 .list-view,
 .kanban {
   scrollbar-width: thin;
-  scrollbar-color: #e5485d66 transparent;
+  scrollbar-color: var(--ds-tone-244) transparent;
 }
 .task-page-list:focus-visible,
 .list-view:focus-visible,
 .kanban:focus-visible {
-  outline: 2px solid #e5485d;
+  outline: 2px solid var(--ds-tone-004);
   outline-offset: 2px;
 }
 @media (max-width: 860px) {
@@ -66,7 +66,7 @@
     z-index: 29;
     display: block;
     border: 0;
-    background: #02050aa8;
+    background: var(--ds-tone-340);
     backdrop-filter: blur(2px);
     cursor: pointer;
   }
@@ -202,7 +202,7 @@
 .mobile-search-toggle {
   border: 0;
   background: transparent;
-  color: #8290a7;
+  color: var(--ds-tone-341);
   cursor: pointer;
 }
 .search-clear {
@@ -214,28 +214,28 @@
   border-radius: 8px;
 }
 .search-clear:hover {
-  color: #fff;
-  background: #ffffff0b;
+  color: var(--ds-tone-005);
+  background: var(--ds-tone-249);
 }
 .search-result-count {
   margin: 0;
   padding: 9px 16px;
-  color: #96a2b7;
+  color: var(--ds-tone-342);
   font-size: 0.82rem;
-  border-bottom: 1px solid #ffffff0b;
+  border-bottom: 1px solid var(--ds-tone-249);
 }
 .review-waiting {
   margin: 0;
   padding: 11px 13px;
-  color: #f2b552;
-  background: #f2b55212;
-  border: 1px solid #f2b55230;
+  color: var(--ds-tone-343);
+  background: var(--ds-tone-344);
+  border: 1px solid var(--ds-tone-345);
   border-radius: 9px;
   font-size: 0.86rem;
   line-height: 1.45;
 }
 .task-next-action {
-  background: #d93a50 !important;
+  background: var(--ds-tone-327) !important;
 }
 
 @media (max-width: 860px) {
@@ -287,18 +287,18 @@
     gap: 7px;
     min-height: 46px;
     padding: 8px 10px;
-    color: #9aa7ba;
-    background: #101b2d;
-    border: 1px solid #ffffff0d;
+    color: var(--ds-tone-346);
+    background: var(--ds-tone-347);
+    border: 1px solid var(--ds-tone-015);
     border-radius: 9px;
     font-size: 0.82rem;
     white-space: nowrap;
   }
   .mobile-status-tabs button.active {
-    color: #fff;
-    border-color: #e5485d70;
-    background: #e5485d17;
-    box-shadow: inset 0 -2px #e5485d;
+    color: var(--ds-tone-005);
+    border-color: var(--ds-tone-348);
+    background: var(--ds-tone-349);
+    box-shadow: inset 0 -2px var(--ds-tone-004);
   }
   .mobile-status-tabs strong {
     display: grid;
@@ -307,14 +307,14 @@
     height: 22px;
     padding: 0 5px;
     border-radius: 999px;
-    background: #ffffff0c;
+    background: var(--ds-tone-050);
     font-size: 0.74rem;
   }
   .mobile-board-help {
     display: block;
     margin: 0;
     padding: 8px 14px 2px;
-    color: #7f8ba0;
+    color: var(--ds-tone-297);
     font-size: 0.78rem;
   }
   .kanban {
@@ -372,27 +372,27 @@
     visibility: hidden;
   }
   .search-mobile-open input::placeholder {
-    color: #718096 !important;
+    color: var(--ds-tone-350) !important;
     font-size: 0.82rem !important;
   }
 }
 
 .light .mobile-status-tabs button {
-  color: #536177;
-  background: #f3f6fa;
-  border-color: #17203315;
+  color: var(--ds-tone-351);
+  background: var(--ds-tone-352);
+  border-color: var(--ds-tone-289);
 }
 .light .mobile-status-tabs button.active {
-  color: #9f2033;
-  border-color: #d93a5060;
-  background: #d93a500d;
+  color: var(--ds-tone-316);
+  border-color: var(--ds-tone-353);
+  background: var(--ds-tone-354);
 }
 .light .mobile-board-help,
 .light .search-result-count {
-  color: #5f6d82;
-  border-color: #17203310;
+  color: var(--ds-tone-339);
+  border-color: var(--ds-tone-178);
 }
 .light .search-clear:hover {
-  color: #172033;
-  background: #1720330b;
+  color: var(--ds-tone-164);
+  background: var(--ds-tone-181);
 }

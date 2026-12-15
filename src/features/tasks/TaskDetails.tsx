@@ -71,7 +71,7 @@ export function TaskDetails({
       open={!!selectedTask}
       onOpenChange={(open) => !open && setSelectedTask(null)}
     >
-      <DialogContent className="task-dialog border-white/10 bg-[#111827] text-white">
+      <DialogContent className="task-dialog border-white/10 bg-ds-dialog text-white">
         <DialogHeader>
           <DialogTitle>Detalhes da tarefa</DialogTitle>
         </DialogHeader>
