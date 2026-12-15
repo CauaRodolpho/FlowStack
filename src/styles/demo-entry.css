@@ -31,6 +31,10 @@
 .demo-selector {
   width: 100%;
   max-width: 500px;
+  padding: 28px;
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 18px;
+  background: var(--workspace-panel);
   position: relative;
   z-index: 2;
 }
@@ -239,6 +243,9 @@
   }
 }
 @media (max-width: 560px) {
+  .demo-selector {
+    padding: 22px 16px;
+  }
   .demo-portal {
     padding: 110px 22px 34px;
   }

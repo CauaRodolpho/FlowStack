@@ -8,6 +8,16 @@
   --workspace-ink: var(--ds-ink-dark);
   --workspace-muted: var(--ds-muted-dark);
   --workspace-line: var(--ds-line-dark);
+  --workspace-panel: color-mix(
+    in srgb,
+    var(--workspace-surface) 65%,
+    var(--workspace-canvas)
+  );
+  --workspace-panel-edge: color-mix(
+    in srgb,
+    var(--workspace-line) 55%,
+    transparent
+  );
 }
 :root.flowtask-light,
 .app-shell.light,
@@ -19,6 +29,16 @@
   --workspace-ink: var(--ds-ink-light);
   --workspace-muted: var(--ds-muted-light);
   --workspace-line: var(--ds-line-light);
+  --workspace-panel: color-mix(
+    in srgb,
+    var(--workspace-surface) 65%,
+    var(--workspace-canvas)
+  );
+  --workspace-panel-edge: color-mix(
+    in srgb,
+    var(--workspace-line) 55%,
+    transparent
+  );
 }
 .app-shell,
 .app-shell.light {
@@ -97,8 +117,11 @@
 }
 .app-shell .metrics {
   gap: 0;
-  margin: 0 0 10px;
-  padding-bottom: 28px;
+  margin: 0 0 24px;
+  padding: 22px 0;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 14px;
 }
 .app-shell .metric-card {
   display: block;
@@ -112,7 +135,7 @@
   box-shadow: none;
 }
 .app-shell .metric-card:first-child {
-  padding-left: 0;
+  padding-left: 24px;
 }
 .app-shell .metric-card + .metric-card {
   border-left: 1px solid var(--workspace-line);
@@ -145,9 +168,10 @@
   gap: 32px;
 }
 .app-shell .board-card {
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 16px;
+  background: var(--workspace-panel) !important;
+  padding: 20px;
   box-shadow: none;
   overflow: visible;
   min-width: 0;
@@ -324,37 +348,78 @@
 }
 .app-shell .project-main-card,
 .app-shell .member-card,
-.app-shell .chart-card,
-.app-shell .settings-grid > article {
-  border: 0;
-  border-top: 1px solid var(--workspace-line);
-  border-radius: 0;
-  background: transparent !important;
+.app-shell .chart-card {
+  min-width: 0;
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 14px;
+  background: var(--workspace-panel) !important;
   box-shadow: none;
 }
 .app-shell .project-main-card {
-  padding: 24px 0;
+  padding: 24px;
+}
+.app-shell .project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.app-shell .team-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+.app-shell .member-card,
+.app-shell .chart-card {
+  padding: 24px;
+}
+.app-shell .report-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.app-shell .chart-head,
+.app-shell .chart-head > div {
+  min-width: 0;
 }
 .app-shell .project-selected {
   box-shadow: none !important;
   outline: 0;
 }
-.app-shell
-  :is(
-    .metric-card,
-    .project-main-card,
-    .member-card,
-    .chart-card,
-    .settings-grid > article,
-    .team-summary article,
-    .report-metrics article
-  ) {
-  border-radius: 0 !important;
-  box-shadow: none !important;
+.app-shell .project-main-card.project-selected {
+  border-color: var(--primary) !important;
+  background: color-mix(
+    in srgb,
+    var(--primary) 4%,
+    var(--workspace-panel)
+  ) !important;
 }
-.app-shell .project-main-card {
-  border: 0 !important;
-  border-top: 1px solid var(--workspace-line) !important;
+.app-shell .project-main-card:hover,
+.app-shell .member-card:hover {
+  border-color: var(--workspace-line);
+}
+.app-shell .settings-grid {
+  gap: 0;
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 14px;
+  background: var(--workspace-panel);
+}
+.app-shell .settings-grid > article {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+  padding: 24px;
+  gap: 20px;
+}
+.app-shell .settings-grid > article + article {
+  border-top: 1px solid var(--workspace-panel-edge);
+}
+.app-shell .settings-grid article > div:first-child {
+  min-width: 0;
+}
+.app-shell .settings-grid article > div:first-child > svg {
+  flex-shrink: 0;
+}
+.app-shell .setting-actions {
+  flex-wrap: wrap;
 }
 .app-shell .team-toolbar {
   border: 0;
@@ -370,11 +435,6 @@
 }
 .app-shell.light .access-junior {
   color: var(--workspace-ink) !important;
-}
-.app-shell .rule-insight {
-  border: 0;
-  background: transparent !important;
-  padding-inline: 0;
 }
 .app-shell.light .rule-insight strong {
   color: var(--workspace-ink) !important;
@@ -395,13 +455,26 @@
   background: transparent !important;
   box-shadow: none;
 }
+.app-shell .team-summary,
+.app-shell .report-metrics {
+  gap: 0;
+  padding: 8px;
+  background: var(--workspace-panel);
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+.app-shell .team-summary article + article,
+.app-shell .report-metrics article + article {
+  border-left: 1px solid var(--workspace-panel-edge);
+}
 .app-shell .task-page-list {
-  border: 0;
-  border-radius: 0;
-  background: transparent !important;
+  border: 1px solid var(--workspace-panel-edge);
+  border-radius: 14px;
+  background: var(--workspace-panel) !important;
 }
 .app-shell .task-table-head {
-  background: transparent;
+  background: var(--workspace-hover);
 }
 .app-shell .list-view > button,
 .app-shell .task-page-list > button {
@@ -503,8 +576,8 @@
     grid-template-columns: minmax(0, 1fr) 260px;
   }
   .app-shell .insights {
-    padding-left: 24px;
-    border-left: 1px solid var(--workspace-line);
+    padding-left: 0;
+    border-left: 0;
   }
 }
 @media (min-width: 1000px) {
@@ -569,13 +642,13 @@
   .app-shell .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 0;
-    padding: 0 0 24px;
+    padding: 20px 0;
   }
   .app-shell .metric-card {
     padding: 0 16px;
   }
   .app-shell .metric-card:nth-child(odd) {
-    padding-left: 0;
+    padding-left: 16px;
     border-left: 0;
   }
   .app-shell .metric-card strong {
@@ -620,6 +693,59 @@
   }
   .app-shell .insights {
     margin-top: 24px;
+  }
+  .app-shell .board-card,
+  .app-shell .member-card,
+  .app-shell .project-main-card,
+  .app-shell .chart-card,
+  .app-shell .settings-grid > article {
+    padding: 16px;
+  }
+  .app-shell .team-summary,
+  .app-shell .report-metrics {
+    padding: 4px;
+    gap: 0;
+  }
+  .app-shell .team-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .report-metrics article:nth-child(odd) {
+    border-left: 0;
+  }
+  .app-shell .report-metrics article:nth-child(n + 3) {
+    border-top: 1px solid var(--workspace-panel-edge);
+  }
+  .app-shell .team-summary article + article {
+    border-left: 0;
+    border-top: 1px solid var(--workspace-panel-edge);
+  }
+  .app-shell .settings-grid > article {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .app-shell .setting-field,
+  .app-shell .setting-field input {
+    width: 100%;
+  }
+  .app-shell .task-page-list > button {
+    background: var(--workspace-panel);
+  }
+}
+@media (max-width: 900px) {
+  .app-shell .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1000px) {
+  .app-shell .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell .report-metrics article:nth-child(odd) {
+    border-left: 0;
+  }
+  .app-shell .report-metrics article:nth-child(n + 3) {
+    border-top: 1px solid var(--workspace-panel-edge);
   }
 }
 
