@@ -6,7 +6,7 @@ Dashboard de projetos, tarefas e equipes com Kanban e fluxo de revisão por perf
 
 [**Aplicação na Vercel**](https://flowstack-ivory.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
-![Painel do FlowTask para gestão de projetos e tarefas](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/flowtask-dashboard.webp)
+![Entrada do FlowTask com seleção de perfis demonstrativos](docs/images/flowtask-demo.jpg)
 
 ## O projeto
 
@@ -20,7 +20,7 @@ A aplicação funciona inteiramente no navegador. Nesta versão, os dados são d
 - **Repositório:** [FlowStack no GitHub](https://github.com/CauaRodolpho/FlowStack)
 - **Portfólio:** [Cauã Rodolpho — Front-End](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
-Na tela de login, é possível selecionar uma conta demonstrativa e explorar as permissões de cada perfil.
+Escolha **Júnior**, **Tech Lead** ou **Administrador** e clique em **Explorar** para abrir o workspace. A demonstração dispensa e-mail, senha e cadastro. Cada perfil apresenta ações e responsabilidades diferentes.
 
 ## Funcionalidades
 
@@ -95,6 +95,8 @@ Comandos de qualidade disponíveis:
 pnpm typecheck
 pnpm lint
 pnpm format:check
+pnpm test
+pnpm test:design
 pnpm build
 ```
 
@@ -117,11 +119,13 @@ As regras de permissões, mudanças de status, notificações e cálculos ficam 
 
 ## Validação e limites
 
-Os scripts consultados incluem tipos, lint, formatação e build. Não há script `test` na raiz consultada. Os fluxos manuais descritos no histórico não equivalem a testes automatizados ou autorização segura no servidor. Esta alteração de README não executou novas suítes do aplicativo.
+Os testes automatizados cobrem datas dos exemplos, cálculo de saúde do projeto, validação de backups, permissões e transições de tarefas, caminhos ortogonais das animações e consistência da paleta do design system. Os comandos `pnpm test` e `pnpm test:design` executam essas verificações.
+
+A entrada nos três perfis foi conferida na interface, assim como a apresentação em celular e tablet. Essas verificações complementam a análise de tipos, o lint e o build; não representam uma auditoria de segurança ou autorização no servidor.
 
 ## Escopo atual
 
-O FlowTask é uma demonstração Front-End. O login seleciona perfis fictícios, as permissões são simuladas no navegador e os dados não são sincronizados entre dispositivos. Essa escolha mantém o foco em interface, regras de interação, organização do código e experiência do usuário.
+O FlowTask é uma demonstração Front-End. A tela inicial seleciona perfis fictícios, as permissões são simuladas no navegador e os dados não são sincronizados entre dispositivos. Essa escolha mantém o foco em interface, regras de interação, organização do código e experiência do usuário.
 
 Em uma aplicação de produção, autenticação, autorização e persistência precisariam ser validadas por um servidor.
 
@@ -133,15 +137,29 @@ Durante o desenvolvimento, validei os fluxos diretamente na interface e adaptei 
 
 ### Inteligência artificial como ferramenta de apoio
 
-Utilizei ferramentas de inteligência artificial de maneira complementar para pesquisar alternativas, revisar trechos de código e apoiar a investigação de problemas. A concepção do projeto, a definição das funcionalidades, as decisões técnicas, a implementação e a validação final foram conduzidas por mim. As sugestões recebidas foram analisadas, testadas e adaptadas antes de serem incorporadas.
+Utilizei inteligência artificial como apoio à pesquisa, à implementação, à revisão de código e à investigação de problemas. As alterações foram orientadas pelos objetivos do projeto e verificadas com testes automatizados, análise de tipos e revisão da interface. Esse processo faz parte do aprendizado e não substitui a responsabilidade sobre o código publicado.
 
-## Próximos passos
+## Por dentro do FlowTask
 
-Explicar o alcance dos indicadores e renovar a demonstração, mantendo honestidade sobre persistência e permissões locais.
+Capturas da aplicação publicada, feitas em dezembro de 2026 com dados demonstrativos. A aparência dos indicadores depende das tarefas salvas no navegador.
 
-## Capturas complementares
+### Workspace e Kanban
 
-![Relatórios do FlowTask](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/flowtask-relatorios.webp)
+Visão geral do projeto, indicadores e tarefas organizadas pelas quatro etapas do trabalho.
+
+![Workspace do FlowTask com indicadores e quadro Kanban](docs/images/flowtask-kanban.jpg)
+
+### Relatórios
+
+Distribuição das tarefas, entregas recentes, foco registrado e pontos de atenção do projeto selecionado.
+
+![Relatórios do FlowTask com distribuição do trabalho e progresso das entregas](docs/images/flowtask-relatorios.jpg)
+
+### Equipe
+
+Integrantes, responsabilidades e capacidade planejada para apoiar a distribuição do trabalho.
+
+![Tela de equipe do FlowTask com integrantes e capacidade planejada](docs/images/flowtask-equipe.jpg)
 
 ## Autor e uso
 
