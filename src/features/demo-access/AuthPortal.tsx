@@ -116,7 +116,7 @@ export function AuthPortal({
         {effectsPaused ? <Play size={14} /> : <Pause size={14} />}
         <span>{effectsPaused ? "Retomar efeitos" : "Pausar efeitos"}</span>
       </button>
-      <aside className="auth-intro demo-intro">
+      <aside className="auth-intro demo-entry-intro">
         <p className="eyebrow">Do primeiro passo à próxima entrega</p>
         <h2>
           Menos ruído.
