@@ -38,9 +38,9 @@ export function EnergyCircuits({ paused }: { paused: boolean }) {
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      signals = Array.from({ length: 3 }, (_, index) => {
+      signals = Array.from({ length: 8 }, (_, index) => {
         const position = {
-          x: width * (0.12 + index * 0.35),
+          x: width * ((index + 0.5) / 8),
           y: height * (0.2 + Math.random() * 0.6),
         };
         const horizontal = index % 2 === 0;
@@ -49,7 +49,7 @@ export function EnergyCircuits({ paused }: { paused: boolean }) {
           horizontal,
           target: nextCircuitPoint(position, horizontal, width, height),
           history: [],
-          speed: 45 + index * 9,
+          speed: 95 + (index % 4) * 16,
         };
       });
     };
