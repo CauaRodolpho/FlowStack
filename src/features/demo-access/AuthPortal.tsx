@@ -104,7 +104,11 @@ export function AuthPortal({
         aria-hidden="true"
         data-paused={effectsPaused}
       >
-        <div className="auth-energy-beam" />
+        <div className="auth-energy-particles">
+          <span />
+          <span />
+          <span />
+        </div>
         <div className="circuit circuit-left">
           <i />
           <i />
