@@ -1,32 +1,52 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
+  ArrowRight,
+  Check,
+  Code2,
+  Layers3,
   Moon,
   Pause,
   Play,
   ShieldCheck,
   Sun,
-  UserRound,
+  Users,
 } from "lucide-react";
-import { useRef, useState } from "react";
-import { toast } from "sonner";
-
+import { useState } from "react";
 import { usePageMotion } from "@/src/hooks/usePageMotion";
-import { EnergyCircuits } from "./EnergyCircuits";
-import { writeStored } from "@/src/lib/storage";
 import type { Role } from "@/src/types/domain";
+import { EnergyCircuits } from "./EnergyCircuits";
+
+const demos = [
+  {
+    role: "junior" as Role,
+    name: "Cauã Júnior",
+    label: "Júnior",
+    eyebrow: "NA PRÁTICA",
+    description:
+      "Execute tarefas, registre seu foco e envie entregas para revisão.",
+    icon: Code2,
+  },
+  {
+    role: "lead" as Role,
+    name: "Mariana Tech Lead",
+    label: "Tech Lead",
+    eyebrow: "VISÃO DE EQUIPE",
+    description:
+      "Organize projetos, distribua tarefas e acompanhe as entregas do time.",
+    icon: Users,
+  },
+  {
+    role: "admin" as Role,
+    name: "Rafael Admin",
+    label: "Administrador",
+    eyebrow: "CONTROLE COMPLETO",
+    description:
+      "Explore todos os recursos, gerencie integrantes e ajuste o workspace.",
+    icon: ShieldCheck,
+  },
+];
+
 export function AuthPortal({
   onAuth,
   lightTheme,
@@ -36,62 +56,23 @@ export function AuthPortal({
   lightTheme: boolean;
   onTheme: () => void;
 }) {
-  const [mode, setMode] = useState<"login" | "register">("login");
-  const motionRef = usePageMotion(mode);
-  const [showPassword, setShowPassword] = useState(false);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [accessAlert, setAccessAlert] = useState(false);
-  const [highlightDemos, setHighlightDemos] = useState(false);
+  const motionRef = usePageMotion("demo-selection");
+  const [selected, setSelected] = useState<Role>("lead");
   const [effectsPaused, setEffectsPaused] = useState(false);
-  const demoRef = useRef<HTMLDivElement>(null);
-
-  function submit(event: React.FormEvent) {
-    event.preventDefault();
-    if (!email.trim() || !password.trim()) {
-      toast.error("Preencha e-mail e senha.");
-      return;
-    }
-    if (mode === "register") {
-      if (!name.trim()) return toast.error("Informe seu nome.");
-      if (password.length < 6)
-        return toast.error("Use uma senha com pelo menos 6 caracteres.");
-      if (password !== confirm) return toast.error("As senhas não coincidem.");
-      writeStored("flowtask-demo-account", { name: name.trim() });
-      toast.success("Conta demonstrativa criada neste navegador.");
-      onAuth("junior", name.trim());
-      return;
-    }
-    setAccessAlert(true);
-  }
-
-  const demos: { role: Role; name: string; label: string; access: string }[] = [
-    {
-      role: "junior",
-      name: "Cauã Júnior",
-      label: "Júnior",
-      access: "Executa suas tarefas",
-    },
-    {
-      role: "lead",
-      name: "Mariana Tech Lead",
-      label: "Tech Lead",
-      access: "Cria e supervisiona",
-    },
-    {
-      role: "admin",
-      name: "Rafael Admin",
-      label: "Administrador",
-      access: "Acesso completo",
-    },
-  ];
+  const choice = demos.find((demo) => demo.role === selected)!;
   return (
     <main
       ref={motionRef}
-      className={`auth-portal ${lightTheme ? "auth-light" : ""}`}
+      className={`auth-portal demo-portal ${lightTheme ? "auth-light" : ""}`}
     >
+      <div className="demo-brand" aria-label="FlowTask">
+        <span className="brand-mark" aria-hidden="true">
+          <span />
+          <span />
+        </span>
+        <strong>FlowTask</strong>
+        <span className="demo-brand-caption">WORKSPACE DEMO</span>
+      </div>
       <button
         className="auth-theme-toggle"
         onClick={onTheme}
@@ -124,7 +105,7 @@ export function AuthPortal({
       </div>
       <button
         className="auth-motion-toggle"
-        onClick={() => setEffectsPaused((paused) => !paused)}
+        onClick={() => setEffectsPaused((value) => !value)}
         aria-label={
           effectsPaused
             ? "Retomar animações de fundo"
@@ -135,8 +116,8 @@ export function AuthPortal({
         {effectsPaused ? <Play size={14} /> : <Pause size={14} />}
         <span>{effectsPaused ? "Retomar efeitos" : "Pausar efeitos"}</span>
       </button>
-      <aside className="auth-intro">
-        <p className="eyebrow">Um espaço para fazer acontecer</p>
+      <aside className="auth-intro demo-intro">
+        <p className="eyebrow">Do primeiro passo à próxima entrega</p>
         <h2>
           Menos ruído.
           <br />
@@ -145,174 +126,92 @@ export function AuthPortal({
           <em>em movimento.</em>
         </h2>
         <p>
-          Do primeiro rascunho à entrega aprovada. Organize prioridades,
-          acompanhe o time e encontre o seu ritmo.
+          Um projeto, três perspectivas. Descubra como cada pessoa contribui
+          para o trabalho seguir em frente.
         </p>
-        <div className="auth-intro-foot">
-          <span className="status-dot green" /> Explore com um perfil
-          demonstrativo
+        <div className="demo-workflow" aria-label="Fluxo do trabalho">
+          <span>Planejar</span>
+          <ArrowRight size={14} aria-hidden="true" />
+          <span>Construir</span>
+          <ArrowRight size={14} aria-hidden="true" />
+          <span>Entregar</span>
         </div>
       </aside>
-      <section className="auth-card">
-        <div className="auth-brand">
-          <span className="brand-mark">
-            <span />
-            <span />
-          </span>
-          <div>
-            <strong>FlowTask</strong>
-            <small>PROJECT INTELLIGENCE</small>
-          </div>
-        </div>
-        <div className="auth-heading">
-          <p>{mode === "login" ? "BEM-VINDO DE VOLTA" : "NOVO ACESSO"}</p>
-          <h1>
-            {mode === "login" ? "Acesse seu workspace" : "Crie sua conta"}
+      <section className="demo-selector" aria-labelledby="demo-heading">
+        <div className="demo-heading auth-heading">
+          <p className="demo-eyebrow">
+            <span /> DEMONSTRAÇÃO INTERATIVA
+          </p>
+          <h1 id="demo-heading">
+            Seu jeito de
+            <br />
+            explorar o FlowTask.
           </h1>
-          <span>
-            {mode === "login"
-              ? "Escolha um perfil abaixo para explorar a demonstração local."
-              : "Comece com um perfil Júnior demonstrativo."}
-          </span>
+          <p className="demo-description">
+            Escolha uma perspectiva e entre no workspace. Sem cadastro, sem
+            senha.
+          </p>
         </div>
-        <form onSubmit={submit}>
-          {mode === "register" && (
-            <label>
-              <UserRound size={16} />
-              <input
-                aria-label="Nome completo"
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Nome completo"
-              />
-            </label>
-          )}
-          <label>
-            <Mail size={16} />
-            <input
-              aria-label="E-mail"
-              autoComplete="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="seu@email.com"
-            />
-          </label>
-          <label>
-            <LockKeyhole size={16} />
-            <input
-              aria-label="Senha"
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Senha"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((value) => !value)}
-              aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
-            >
-              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-            </button>
-          </label>
-          {mode === "register" && (
-            <label>
-              <ShieldCheck size={16} />
-              <input
-                aria-label="Confirmar senha"
-                autoComplete="new-password"
-                type="password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                placeholder="Confirmar senha"
-              />
-            </label>
-          )}
-          <button className="auth-submit" type="submit">
-            {mode === "login" ? "Entrar" : "Criar conta"}
+        <form
+          className="demo-selection-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            onAuth(choice.role, choice.name);
+          }}
+        >
+          <fieldset className="demo-choices">
+            <legend>Selecione um perfil</legend>
+            {demos.map((demo) => {
+              const Icon = demo.icon;
+              return (
+                <label
+                  key={demo.role}
+                  className={`demo-choice ${selected === demo.role ? "is-selected" : ""}`}
+                >
+                  <input
+                    type="radio"
+                    name="demo-role"
+                    value={demo.role}
+                    aria-labelledby={`demo-role-${demo.role}`}
+                    aria-describedby={`demo-description-${demo.role}`}
+                    checked={selected === demo.role}
+                    onChange={() => setSelected(demo.role)}
+                  />
+                  <span className="demo-choice-content">
+                    <span className="demo-choice-icon">
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <span className="demo-choice-copy">
+                      <span className="demo-choice-eyebrow">
+                        {demo.eyebrow}
+                      </span>
+                      <strong id={`demo-role-${demo.role}`}>
+                        {demo.label}
+                      </strong>
+                      <span id={`demo-description-${demo.role}`}>
+                        {demo.description}
+                      </span>
+                    </span>
+                    <span className="demo-choice-check" aria-hidden="true">
+                      {selected === demo.role && <Check size={13} />}
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
+          </fieldset>
+          <button className="demo-enter" type="submit">
+            Explorar como {choice.label}
+            <ArrowRight size={18} aria-hidden="true" />
           </button>
         </form>
-        <div className="auth-switch">
-          {mode === "login" ? "Ainda não tem conta?" : "Já possui uma conta?"}
-          <button
-            onClick={() => setMode(mode === "login" ? "register" : "login")}
-          >
-            {mode === "login" ? "Cadastre-se" : "Fazer login"}
-          </button>
-        </div>
-        <div className="demo-access">
-          <span>ACESSOS DEMONSTRATIVOS</span>
-        </div>
-        <div
-          ref={demoRef}
-          className={`demo-roles ${highlightDemos ? "demo-roles-highlight" : ""}`}
-        >
-          {demos.map((demo) => (
-            <button
-              key={demo.role}
-              onClick={() => onAuth(demo.role, demo.name)}
-            >
-              <b>{demo.label}</b>
-              <small>{demo.access}</small>
-            </button>
-          ))}
-        </div>
-        <p className="auth-disclaimer">
-          Demonstração Front-End: contas e permissões são simuladas e os dados
-          ficam apenas neste navegador.
+        <p className="demo-local-note">
+          <Layers3 size={15} aria-hidden="true" />
+          <span>
+            Ambiente demonstrativo. As alterações ficam apenas neste navegador.
+          </span>
         </p>
       </section>
-      <Dialog open={accessAlert} onOpenChange={setAccessAlert}>
-        <DialogContent className="demo-alert">
-          <DialogHeader>
-            <DialogTitle>Este é um espaço de demonstração</DialogTitle>
-          </DialogHeader>
-          <div className="demo-alert-body">
-            <span>
-              <ShieldCheck size={21} />
-            </span>
-            <DialogDescription>
-              O FlowTask não possui login real. Para começar, crie uma conta
-              demonstrativa neste navegador ou escolha um perfil de exemplo.
-              Nenhuma senha é enviada a um servidor ou salva.
-            </DialogDescription>
-          </div>
-          <div className="demo-alert-actions">
-            <Button
-              onClick={() => {
-                setAccessAlert(false);
-                setMode("register");
-              }}
-            >
-              Criar conta demonstrativa
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setAccessAlert(false);
-                setHighlightDemos(true);
-                setTimeout(() => setHighlightDemos(false), 1800);
-                requestAnimationFrame(() =>
-                  demoRef.current?.scrollIntoView({
-                    behavior: window.matchMedia(
-                      "(prefers-reduced-motion: reduce)",
-                    ).matches
-                      ? "instant"
-                      : "smooth",
-                    block: "center",
-                  }),
-                );
-              }}
-            >
-              Escolher um perfil
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </main>
   );
 }
