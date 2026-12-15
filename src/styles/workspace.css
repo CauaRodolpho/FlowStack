@@ -626,12 +626,22 @@
 /* Insights follow available space rather than squeezing three unequal panels. */
 .app-shell .insights {
   min-width: 0;
-  gap: 0 32px;
+  gap: 18px;
   align-items: start;
 }
-.app-shell .insight-card {
+.app-shell .insights .insight-card {
   min-width: 0;
-  padding: 24px 0;
+  padding: 22px;
+  background: color-mix(
+    in srgb,
+    var(--workspace-surface) 65%,
+    var(--workspace-canvas)
+  ) !important;
+  border: 0;
+  border-radius: 14px;
+}
+.app-shell .insights .insight-card + .insight-card {
+  border-top: 0;
 }
 .app-shell .insights .card-title {
   gap: 12px;
@@ -653,22 +663,30 @@
   padding-bottom: 16px;
 }
 .app-shell .insights .signal {
-  grid-template-columns: 20px minmax(0, 1fr) auto;
+  grid-template-columns: 20px minmax(0, 1fr);
   gap: 8px;
-  padding: 9px 0;
+  padding: 12px 0;
+  align-items: start;
+}
+.app-shell .insights .signal + .signal {
+  border-top: 1px solid var(--workspace-line);
 }
 .app-shell .insights .signal > span svg {
   width: 17px;
   height: 17px;
 }
 .app-shell .insights .signal strong {
-  text-align: right;
+  grid-column: 2;
+  text-align: left;
+  margin-top: -3px;
+  color: var(--workspace-ink);
 }
 .app-shell .insights .score-explain {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 10px 0 18px;
+  gap: 6px 12px;
+  margin: 8px 0 16px;
+  opacity: 0.8;
 }
 .app-shell .insights .score-explain span {
   padding: 0;
@@ -677,10 +695,10 @@
   text-align: left;
 }
 .app-shell .insights .rule-insight {
-  padding: 14px 0 0;
+  padding: 14px;
   border: 0;
-  border-top: 1px solid var(--workspace-line);
-  border-radius: 0;
+  background: color-mix(in srgb, var(--primary) 5%, var(--workspace-canvas));
+  border-radius: 8px;
 }
 .app-shell .insights .rule-insight > svg {
   flex-shrink: 0;
@@ -730,15 +748,14 @@
 @media (min-width: 861px) and (max-width: 1599px) {
   .app-shell .insights {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    border-top: 1px solid var(--workspace-line);
+    border-top: 0;
   }
   .app-shell .insights .health-card {
     grid-row: span 2;
-    padding-right: 28px;
-    border-right: 1px solid var(--workspace-line);
+    border-right: 0;
   }
   .app-shell .insights .team-card {
-    border-top: 1px solid var(--workspace-line);
+    border-top: 0;
   }
 }
 @media (max-width: 860px) {
@@ -746,10 +763,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .app-shell .insights {
-    border-top: 1px solid var(--workspace-line);
+    border-top: 0;
   }
   .app-shell .insights .insight-card + .insight-card {
-    border-top: 1px solid var(--workspace-line);
+    border-top: 0;
   }
 }
 @media (max-width: 380px) {
