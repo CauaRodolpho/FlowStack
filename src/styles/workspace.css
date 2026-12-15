@@ -174,7 +174,9 @@
   flex-wrap: wrap;
   gap: 6px;
 }
-.app-shell .board-actions .new-task { width: auto !important; }
+.app-shell .board-actions .new-task {
+  width: auto !important;
+}
 .app-shell .board-actions > button {
   background: transparent;
   border: 0;
@@ -196,6 +198,8 @@
   gap: 18px;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  align-items: stretch;
 }
 .app-shell .board-tabs [role="tab"] {
   flex: 0 0 auto;
@@ -326,7 +330,51 @@
   padding: 24px 0;
 }
 .app-shell .project-selected {
-  box-shadow: none;
+  box-shadow: none !important;
+  outline: 0;
+}
+.app-shell
+  :is(
+    .metric-card,
+    .project-main-card,
+    .member-card,
+    .chart-card,
+    .settings-grid > article,
+    .team-summary article,
+    .report-metrics article
+  ) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.app-shell .project-main-card {
+  border: 0 !important;
+  border-top: 1px solid var(--workspace-line) !important;
+}
+.app-shell .team-toolbar {
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  padding-inline: 0;
+}
+.app-shell.light :is(.priority-media, .warning, .signal .warning) {
+  color: var(--warning-text) !important;
+}
+.app-shell.light .access-lead {
+  color: var(--brand-text) !important;
+}
+.app-shell.light .access-junior {
+  color: var(--workspace-ink) !important;
+}
+.app-shell .rule-insight {
+  border: 0;
+  background: transparent !important;
+  padding-inline: 0;
+}
+.app-shell.light .rule-insight strong {
+  color: var(--workspace-ink) !important;
+}
+.app-shell.light .search {
+  background: transparent !important;
 }
 .app-shell .new-project-card {
   background: transparent !important;
@@ -444,7 +492,7 @@
 .auth-intro {
   display: none;
 }
-@media (min-width: 1200px) {
+@media (min-width: 1600px) {
   .app-shell .workspace-grid {
     grid-template-columns: minmax(0, 1fr) 260px;
   }
@@ -492,7 +540,7 @@
     padding: 24px 0 24px 32px;
   }
 }
-@media (max-width: 1199px) and (min-width: 861px) {
+@media (max-width: 1599px) and (min-width: 861px) {
   .app-shell .workspace-grid {
     grid-template-columns: minmax(0, 1fr);
   }
