@@ -168,10 +168,10 @@
   gap: 32px;
 }
 .app-shell .board-card {
-  border: 1px solid var(--workspace-panel-edge);
-  border-radius: 16px;
-  background: var(--workspace-panel) !important;
-  padding: 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  padding: 0;
   box-shadow: none;
   overflow: visible;
   min-width: 0;
@@ -346,9 +346,7 @@
   background: var(--workspace-surface);
   border-radius: 10px;
 }
-.app-shell .project-main-card,
-.app-shell .member-card,
-.app-shell .chart-card {
+.app-shell .project-main-card {
   min-width: 0;
   border: 1px solid var(--workspace-panel-edge);
   border-radius: 14px;
@@ -363,12 +361,50 @@
   gap: 20px;
 }
 .app-shell .team-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
-.app-shell .member-card,
 .app-shell .chart-card {
-  padding: 24px;
+  min-width: 0;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+.app-shell .member-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) 110px minmax(180px, 1fr);
+  gap: 6px 24px;
+  align-items: center;
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+.app-shell .member-card > div:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  min-width: 0;
+}
+.app-shell .member-card .access-badge {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: start;
+  margin: 0;
+}
+.app-shell .member-card .member-numbers {
+  grid-column: 3;
+  margin: 0;
+}
+.app-shell .member-card > .load-track,
+.app-shell .member-card > small {
+  grid-column: 3;
+  margin: 0;
 }
 .app-shell .report-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -396,9 +432,10 @@
 }
 .app-shell .settings-grid {
   gap: 0;
-  border: 1px solid var(--workspace-panel-edge);
-  border-radius: 14px;
-  background: var(--workspace-panel);
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+  background: transparent;
 }
 .app-shell .settings-grid > article {
   min-width: 0;
@@ -406,7 +443,7 @@
   border-radius: 0;
   background: transparent !important;
   box-shadow: none;
-  padding: 24px;
+  padding: 24px 0;
   gap: 20px;
 }
 .app-shell .settings-grid > article + article {
@@ -460,8 +497,8 @@
   gap: 0;
   padding: 8px;
   background: var(--workspace-panel);
-  border: 1px solid var(--workspace-panel-edge);
-  border-radius: 14px;
+  border: 0;
+  border-radius: 8px;
   margin-bottom: 24px;
 }
 .app-shell .team-summary article + article,
@@ -694,12 +731,31 @@
   .app-shell .insights {
     margin-top: 24px;
   }
-  .app-shell .board-card,
-  .app-shell .member-card,
   .app-shell .project-main-card,
-  .app-shell .chart-card,
-  .app-shell .settings-grid > article {
+  .app-shell .task-card {
     padding: 16px;
+  }
+  .app-shell .member-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 20px 0;
+    gap: 12px;
+  }
+  .app-shell .member-card > div:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .app-shell .member-card .access-badge {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .app-shell .member-card .member-numbers {
+    grid-column: 2;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-shell .member-card > .load-track,
+  .app-shell .member-card > small {
+    grid-column: 1 / -1;
   }
   .app-shell .team-summary,
   .app-shell .report-metrics {
@@ -738,6 +794,27 @@
   }
 }
 @media (max-width: 1000px) {
+  .app-shell .member-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .app-shell .member-card > div:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .app-shell .member-card .access-badge {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .app-shell .member-card .member-numbers {
+    grid-column: 2;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-shell .member-card > .load-track,
+  .app-shell .member-card > small {
+    grid-column: 1 / -1;
+  }
   .app-shell .report-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -757,17 +834,13 @@
 }
 .app-shell .insights .insight-card {
   min-width: 0;
-  padding: 22px;
-  background: color-mix(
-    in srgb,
-    var(--workspace-surface) 65%,
-    var(--workspace-canvas)
-  ) !important;
+  padding: 22px 0;
+  background: transparent !important;
   border: 0;
-  border-radius: 14px;
+  border-radius: 0;
 }
 .app-shell .insights .insight-card + .insight-card {
-  border-top: 0;
+  border-top: 1px solid var(--workspace-line);
 }
 .app-shell .insights .card-title {
   gap: 12px;
@@ -892,7 +965,7 @@
     border-top: 0;
   }
   .app-shell .insights .insight-card + .insight-card {
-    border-top: 0;
+    border-top: 1px solid var(--workspace-line);
   }
 }
 @media (max-width: 380px) {
