@@ -95,32 +95,24 @@ export function AuthPortal({
         {lightTheme ? <Moon size={18} /> : <Sun size={18} />}
         <span>{lightTheme ? "Escuro" : "Claro"}</span>
       </button>
-      <div className="auth-glow" />
-      <div className="circuit circuit-left">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="circuit circuit-right">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div aria-hidden="true" className="dashboard-ghost ghost-left">
-        <span>PROGRESSO</span>
-        <strong>82%</strong>
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="dashboard-ghost ghost-right">
-        <span>DEMONSTRAÇÃO LOCAL</span>
-        <div>
-          {[38, 67, 48, 83, 61].map((n) => (
-            <i key={n} style={{ height: `${n}%` }} />
-          ))}
+      <aside className="auth-intro">
+        <p className="eyebrow">Um espaço para fazer acontecer</p>
+        <h2>
+          Menos ruído.
+          <br />
+          Mais trabalho
+          <br />
+          <em>em movimento.</em>
+        </h2>
+        <p>
+          Do primeiro rascunho à entrega aprovada. Organize prioridades,
+          acompanhe o time e encontre o seu ritmo.
+        </p>
+        <div className="auth-intro-foot">
+          <span className="status-dot green" /> Explore com um perfil
+          demonstrativo
         </div>
-      </div>
+      </aside>
       <section className="auth-card">
         <div className="auth-brand">
           <span className="brand-mark">
@@ -139,7 +131,7 @@ export function AuthPortal({
           </h1>
           <span>
             {mode === "login"
-              ? "Entre para continuar gerenciando seus projetos."
+              ? "Escolha um perfil abaixo para explorar a demonstração local."
               : "Comece com um perfil Júnior demonstrativo."}
           </span>
         </div>

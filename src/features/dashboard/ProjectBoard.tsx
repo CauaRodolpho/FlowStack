@@ -18,11 +18,13 @@ import {
   FolderKanban,
   Link2,
   MessageSquare,
+  MoreHorizontal,
   Plus,
   RotateCcw,
   Undo2,
   Upload,
 } from "lucide-react";
+import { DropdownMenu } from "radix-ui";
 
 export function ProjectBoard({
   project,
@@ -119,29 +121,37 @@ export function ProjectBoard({
             <span>{historyCount}</span>
           </button>
           {role === "admin" && (
-            <>
-              <button
-                onClick={onExport}
-                title="Exportar projeto"
-                aria-label="Exportar backup do projeto"
-              >
-                <Download size={16} />
-              </button>
-              <button
-                onClick={onImport}
-                title="Importar projeto"
-                aria-label="Importar backup do projeto"
-              >
-                <Upload size={16} />
-              </button>
-              <button
-                onClick={onReset}
-                title="Restaurar demonstração"
-                aria-label="Restaurar dados demonstrativos"
-              >
-                <RotateCcw size={16} />
-              </button>
-            </>
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger asChild>
+                <button
+                  aria-label="Mais ações do projeto"
+                  className="project-menu-trigger"
+                >
+                  <MoreHorizontal size={18} />
+                </button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  className="workspace-menu"
+                  align="end"
+                  sideOffset={8}
+                >
+                  <DropdownMenu.Label className="workspace-menu-label">
+                    Dados do projeto
+                  </DropdownMenu.Label>
+                  <DropdownMenu.Item onSelect={onExport}>
+                    <Download size={16} /> Exportar backup
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item onSelect={onImport}>
+                    <Upload size={16} /> Importar backup
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Separator />
+                  <DropdownMenu.Item onSelect={onReset}>
+                    <RotateCcw size={16} /> Restaurar demonstração
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
           )}
           {role !== "junior" && (
             <CreateTaskDialog
@@ -164,7 +174,7 @@ export function ProjectBoard({
         </div>
       </div>
       <Tabs value={view} onValueChange={onView} className="board-tabs">
-        <TabsList>
+        <TabsList variant="line" aria-label="Visualização das tarefas">
           <TabsTrigger value="board">Quadro</TabsTrigger>
           <TabsTrigger value="list">Lista</TabsTrigger>
           <TabsTrigger value="calendar">Calendário</TabsTrigger>

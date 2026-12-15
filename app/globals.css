@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import '../src/styles/palette.css';
+@import "../src/styles/palette.css";
 
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
@@ -8,6 +8,7 @@
 @import "../src/styles/tokens.css";
 @import "../src/styles/components.css";
 @import "../src/styles/mobile.css";
+@import "../src/styles/workspace.css";
 
 @theme inline {
   --color-ds-dialog: var(--ds-dialog);

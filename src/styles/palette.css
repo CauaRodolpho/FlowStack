@@ -1,5 +1,19 @@
 /* Project palette primitives. Theme and component roles reference this source. */
 :root {
+  --ds-workspace-dark: #151617;
+  --ds-sidebar-dark: #111213;
+  --ds-surface-dark: #202224;
+  --ds-hover-dark: #292c2e;
+  --ds-ink-dark: #ececeb;
+  --ds-muted-dark: #a6aaa9;
+  --ds-line-dark: #303436;
+  --ds-workspace-light: #faf9f6;
+  --ds-sidebar-light: #f1f0eb;
+  --ds-surface-light: #ffffff;
+  --ds-hover-light: #eeede7;
+  --ds-ink-light: #242927;
+  --ds-muted-light: #626963;
+  --ds-line-light: #dedfd7;
   --ds-dialog: #111827;
   --ds-focus-dialog: #0d1523;
   --ds-primary: #c8354e;
