@@ -150,10 +150,6 @@
 }
 
 /* Calendário sem dias escondidos no celular */
-@media (max-width: 650px) {
-}
-@media (max-width: 380px) {
-}
 
 /* Contraste das visualizações no tema claro */
 .light .rule-insight {
@@ -502,8 +498,7 @@ button:disabled {
   color: var(--destructive);
 }
 .new-task,
-.dialog-form > button,
-.auth-submit {
+.dialog-form > button {
   background: var(--primary) !important;
   color: var(--primary-foreground) !important;
   box-shadow: none;
@@ -615,58 +610,14 @@ button:disabled {
   background: var(--background);
   color: var(--foreground);
 }
-.auth-glow {
-  opacity: 0.3;
-}
-.auth-card,
-.auth-light .auth-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 20px 60px var(--ds-tone-337);
-}
-.auth-card:before {
-  opacity: 0.35;
-}
-.auth-card form label,
-.auth-light .auth-card form label {
-  background: var(--background);
-  border-color: var(--input);
-  color: var(--muted-foreground);
-}
-.auth-card form input,
-.auth-light .auth-card form input {
-  color: var(--foreground);
-  font-size: 1rem;
-}
 .auth-heading h1,
 .auth-heading h2,
 .auth-heading p,
 .auth-light .auth-heading p {
   color: var(--foreground);
 }
-.auth-heading span,
-.auth-brand small,
-.auth-switch,
-.auth-disclaimer,
-.demo-roles small,
-.auth-light .demo-roles small {
+.auth-heading span {
   color: var(--muted-foreground);
-}
-.demo-roles button,
-.auth-light .demo-roles button {
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
-  color: var(--foreground);
-  padding: 16px 4px;
-  text-align: left;
-}
-.demo-roles button:hover,
-.auth-light .demo-roles button:hover {
-  color: var(--brand-text);
-  background: var(--brand-soft);
 }
 .dashboard-ghost {
   opacity: 0.35;
@@ -940,22 +891,6 @@ button:disabled {
   }
   .deadline-list small {
     grid-column: 3;
-  }
-  .auth-card {
-    padding: 24px 20px;
-  }
-  .demo-roles {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .demo-roles button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .demo-roles small {
-    text-align: right;
   }
   .project-selector {
     max-width: 100%;

@@ -1,45 +1,5 @@
 /* Product-wide composition: space and typography establish hierarchy;
    surfaces are reserved for tasks, inputs and overlays. */
-:root {
-  --workspace-canvas: var(--ds-workspace-dark);
-  --workspace-sidebar: var(--ds-sidebar-dark);
-  --workspace-surface: var(--ds-surface-dark);
-  --workspace-hover: var(--ds-hover-dark);
-  --workspace-ink: var(--ds-ink-dark);
-  --workspace-muted: var(--ds-muted-dark);
-  --workspace-line: var(--ds-line-dark);
-  --workspace-panel: color-mix(
-    in srgb,
-    var(--workspace-surface) 65%,
-    var(--workspace-canvas)
-  );
-  --workspace-panel-edge: color-mix(
-    in srgb,
-    var(--workspace-line) 55%,
-    transparent
-  );
-}
-:root.flowtask-light,
-.app-shell.light,
-.auth-light {
-  --workspace-canvas: var(--ds-workspace-light);
-  --workspace-sidebar: var(--ds-sidebar-light);
-  --workspace-surface: var(--ds-surface-light);
-  --workspace-hover: var(--ds-hover-light);
-  --workspace-ink: var(--ds-ink-light);
-  --workspace-muted: var(--ds-muted-light);
-  --workspace-line: var(--ds-line-light);
-  --workspace-panel: color-mix(
-    in srgb,
-    var(--workspace-surface) 65%,
-    var(--workspace-canvas)
-  );
-  --workspace-panel-edge: color-mix(
-    in srgb,
-    var(--workspace-line) 55%,
-    transparent
-  );
-}
 .app-shell,
 .app-shell.light {
   background: var(--workspace-canvas);
@@ -50,7 +10,7 @@
   border: 0;
 }
 .app-shell .sidebar nav {
-  gap: 4px;
+  gap: var(--space-1);
 }
 .app-shell .sidebar nav button,
 .app-shell .settings,
@@ -93,11 +53,11 @@
 .app-shell .content {
   width: 100%;
   max-width: 1760px;
-  padding: 34px clamp(20px, 3vw, 52px) 52px;
+  padding: 34px clamp(var(--space-5), 3vw, 52px) 52px;
 }
 .app-shell .welcome-row {
   margin-bottom: 30px;
-  gap: 20px;
+  gap: var(--space-5);
 }
 .app-shell .welcome-row h1,
 .app-shell .page-head h1 {
@@ -117,25 +77,25 @@
 }
 .app-shell .metrics {
   gap: 0;
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-6);
   padding: 22px 0;
   background: var(--workspace-panel);
   border: 1px solid var(--workspace-panel-edge);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 }
 .app-shell .metric-card {
   display: block;
   position: relative;
   min-width: 0;
   min-height: 0;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
   border: 0;
   border-radius: 0;
   background: transparent !important;
   box-shadow: none;
 }
 .app-shell .metric-card:first-child {
-  padding-left: 24px;
+  padding-left: var(--space-6);
 }
 .app-shell .metric-card + .metric-card {
   border-left: 1px solid var(--workspace-line);
@@ -154,7 +114,7 @@
   font-weight: 550;
   line-height: 1.1;
   letter-spacing: -0.06em;
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
   color: var(--workspace-ink);
 }
 .app-shell .metric-card small {
@@ -165,7 +125,7 @@
   color: var(--workspace-muted) !important;
 }
 .app-shell .workspace-grid {
-  gap: 32px;
+  gap: var(--space-8);
 }
 .app-shell .board-card {
   border: 0;
@@ -177,8 +137,8 @@
   min-width: 0;
 }
 .app-shell .board-heading {
-  padding: 16px 0 20px;
-  gap: 12px;
+  padding: var(--space-4) 0 var(--space-5);
+  gap: var(--space-3);
 }
 .app-shell .project-icon {
   background: transparent;
@@ -205,7 +165,7 @@
   background: transparent;
   border: 0;
   color: var(--workspace-muted);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .app-shell .board-actions > button:hover {
   background: var(--workspace-hover);
@@ -220,7 +180,7 @@
 .app-shell .board-tabs {
   padding: 0;
   border-color: var(--workspace-line);
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
 }
 .app-shell .board-tabs [role="tablist"] {
   height: auto;
@@ -244,7 +204,7 @@
   box-shadow: inset 0 -2px var(--primary) !important;
 }
 .app-shell .kanban {
-  padding: 0 0 12px;
+  padding: 0 0 var(--space-3);
   gap: 18px;
   align-items: start;
 }
@@ -256,7 +216,7 @@
 }
 .app-shell .column-head {
   min-height: 44px;
-  padding: 0 4px 12px;
+  padding: 0 var(--space-1) var(--space-3);
 }
 .app-shell .column-head strong {
   font-size: 0.8125rem;
@@ -273,8 +233,8 @@
 .app-shell .task-card {
   background: var(--workspace-surface) !important;
   border: 0;
-  border-radius: 12px;
-  padding: 18px 16px;
+  border-radius: var(--radius-card);
+  padding: 18px var(--space-4);
   box-shadow: none;
   transition:
     background 150ms ease,
@@ -288,7 +248,7 @@
 .app-shell .task-top {
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .app-shell .task-top h3 {
   font-size: 0.875rem;
@@ -298,14 +258,14 @@
   color: var(--workspace-ink);
 }
 .app-shell .task-meta {
-  margin-top: 20px;
+  margin-top: var(--space-5);
   color: var(--workspace-muted);
   font-size: 0.75rem;
   flex-wrap: wrap;
 }
 .app-shell .priority {
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-badge);
   font-size: 0.6875rem;
   padding: 2px 7px;
 }
@@ -313,7 +273,7 @@
   border: 0;
   background: transparent;
   color: var(--workspace-muted);
-  padding: 24px 10px;
+  padding: var(--space-6) 10px;
 }
 .app-shell .insights {
   gap: 0;
@@ -344,21 +304,21 @@
 .app-shell .suggestion {
   border: 0;
   background: var(--workspace-surface);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 .app-shell .project-main-card {
   min-width: 0;
   border: 1px solid var(--workspace-panel-edge);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--workspace-panel) !important;
   box-shadow: none;
 }
 .app-shell .project-main-card {
-  padding: 24px;
+  padding: var(--space-6);
 }
 .app-shell .project-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 20px;
+  gap: var(--space-5);
 }
 .app-shell .team-grid {
   grid-template-columns: minmax(0, 1fr);
@@ -366,7 +326,7 @@
 }
 .app-shell .chart-card {
   min-width: 0;
-  padding: 24px 0;
+  padding: var(--space-6) 0;
   border: 0;
   border-top: 1px solid var(--workspace-line);
   border-radius: 0;
@@ -377,9 +337,9 @@
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(180px, 1.2fr) 110px minmax(180px, 1fr);
-  gap: 6px 24px;
+  gap: 6px var(--space-6);
   align-items: center;
-  padding: 24px 0;
+  padding: var(--space-6) 0;
   border: 0;
   border-top: 1px solid var(--workspace-line);
   border-radius: 0;
@@ -408,7 +368,7 @@
 }
 .app-shell .report-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--space-5);
 }
 .app-shell .chart-head,
 .app-shell .chart-head > div {
@@ -443,8 +403,8 @@
   border-radius: 0;
   background: transparent !important;
   box-shadow: none;
-  padding: 24px 0;
-  gap: 20px;
+  padding: var(--space-6) 0;
+  gap: var(--space-5);
 }
 .app-shell .settings-grid > article + article {
   border-top: 1px solid var(--workspace-panel-edge);
@@ -483,7 +443,7 @@
   background: transparent !important;
   border: 1px dashed var(--workspace-line);
   box-shadow: none;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 .app-shell .team-summary article,
 .app-shell .report-metrics article {
@@ -495,11 +455,11 @@
 .app-shell .team-summary,
 .app-shell .report-metrics {
   gap: 0;
-  padding: 8px;
+  padding: var(--space-2);
   background: var(--workspace-panel);
   border: 0;
-  border-radius: 8px;
-  margin-bottom: 24px;
+  border-radius: var(--radius-control);
+  margin-bottom: var(--space-6);
 }
 .app-shell .team-summary article + article,
 .app-shell .report-metrics article + article {
@@ -507,7 +467,7 @@
 }
 .app-shell .task-page-list {
   border: 1px solid var(--workspace-panel-edge);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--workspace-panel) !important;
 }
 .app-shell .task-table-head {
@@ -535,12 +495,12 @@
   background: var(--workspace-surface);
   color: var(--workspace-ink);
   border: 1px solid var(--workspace-line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   padding: 6px;
   box-shadow: var(--shadow-panel);
 }
 .workspace-menu-label {
-  padding: 8px 10px;
+  padding: var(--space-2) 10px;
   color: var(--workspace-muted);
   font-size: 0.75rem;
 }
@@ -549,7 +509,7 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  padding: 8px 10px;
+  padding: var(--space-2) 10px;
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.8125rem;
@@ -568,18 +528,8 @@
   background: var(--workspace-canvas);
   color: var(--workspace-ink);
 }
-.auth-portal::before,
-.auth-portal .auth-card::before {
+.auth-portal::before {
   content: none;
-}
-.auth-portal .auth-card {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-}
-.auth-portal .auth-brand {
-  justify-content: flex-start;
 }
 .auth-portal .auth-heading {
   text-align: left;
@@ -588,22 +538,8 @@
   color: var(--workspace-ink);
   font-size: 1.8rem;
 }
-.auth-portal .auth-heading > span,
-.auth-portal .auth-disclaimer {
+.auth-portal .auth-heading > span {
   color: var(--workspace-muted);
-}
-.auth-portal .auth-submit {
-  background: var(--primary);
-  box-shadow: none;
-}
-.auth-portal .demo-roles button {
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  border-bottom: 1px solid var(--workspace-line);
-}
-.auth-portal .demo-roles button:hover {
-  background: var(--workspace-hover);
 }
 .auth-intro {
   display: none;
@@ -620,7 +556,7 @@
 @media (min-width: 1000px) {
   .auth-portal {
     grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
-    gap: clamp(32px, 7vw, 120px);
+    gap: clamp(var(--space-8), 7vw, 120px);
     padding: 70px max(5vw, calc((100vw - 1280px) / 2));
   }
   .auth-intro {
@@ -643,18 +579,6 @@
     line-height: 1.8;
     color: var(--workspace-muted);
   }
-  .auth-intro-foot {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 70px;
-    font-size: 0.8125rem;
-    color: var(--workspace-muted);
-  }
-  .auth-portal .auth-card {
-    width: 100%;
-    padding: 24px 0 24px 32px;
-  }
 }
 @media (max-width: 1599px) and (min-width: 861px) {
   .app-shell .workspace-grid {
@@ -662,8 +586,8 @@
   }
   .app-shell .insights {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    margin-top: 24px;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
   }
   .app-shell .insight-card + .insight-card {
     border-top: 0;
@@ -671,21 +595,21 @@
 }
 @media (max-width: 700px) {
   .app-shell .content {
-    padding: 24px 18px 36px;
+    padding: var(--space-6) 18px 36px;
   }
   .app-shell .welcome-row {
     margin-bottom: 28px;
   }
   .app-shell .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 0;
-    padding: 20px 0;
+    gap: var(--space-6) 0;
+    padding: var(--space-5) 0;
   }
   .app-shell .metric-card {
-    padding: 0 16px;
+    padding: 0 var(--space-4);
   }
   .app-shell .metric-card:nth-child(odd) {
-    padding-left: 16px;
+    padding-left: var(--space-4);
     border-left: 0;
   }
   .app-shell .metric-card strong {
@@ -729,16 +653,16 @@
     border-bottom-color: var(--primary);
   }
   .app-shell .insights {
-    margin-top: 24px;
+    margin-top: var(--space-6);
   }
   .app-shell .project-main-card,
   .app-shell .task-card {
-    padding: 16px;
+    padding: var(--space-4);
   }
   .app-shell .member-card {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    padding: 20px 0;
-    gap: 12px;
+    padding: var(--space-5) 0;
+    gap: var(--space-3);
   }
   .app-shell .member-card > div:first-child {
     grid-column: 1 / -1;
@@ -751,7 +675,7 @@
   .app-shell .member-card .member-numbers {
     grid-column: 2;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-2);
   }
   .app-shell .member-card > .load-track,
   .app-shell .member-card > small {
@@ -759,7 +683,7 @@
   }
   .app-shell .team-summary,
   .app-shell .report-metrics {
-    padding: 4px;
+    padding: var(--space-1);
     gap: 0;
   }
   .app-shell .team-summary {
@@ -778,7 +702,7 @@
   .app-shell .settings-grid > article {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
   }
   .app-shell .setting-field,
   .app-shell .setting-field input {
@@ -796,7 +720,7 @@
 @media (max-width: 1000px) {
   .app-shell .member-card {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--space-3);
   }
   .app-shell .member-card > div:first-child {
     grid-column: 1 / -1;
@@ -809,7 +733,7 @@
   .app-shell .member-card .member-numbers {
     grid-column: 2;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-2);
   }
   .app-shell .member-card > .load-track,
   .app-shell .member-card > small {
@@ -843,8 +767,8 @@
   border-top: 1px solid var(--workspace-line);
 }
 .app-shell .insights .card-title {
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 .app-shell .insights .card-title > div {
   min-width: 0;
@@ -859,12 +783,12 @@
   background: var(--workspace-canvas);
 }
 .app-shell .insights .health-score {
-  padding-bottom: 16px;
+  padding-bottom: var(--space-4);
 }
 .app-shell .insights .signal {
   grid-template-columns: 20px minmax(0, 1fr);
-  gap: 8px;
-  padding: 12px 0;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
   align-items: start;
 }
 .app-shell .insights .signal + .signal {
@@ -883,8 +807,8 @@
 .app-shell .insights .score-explain {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin: 8px 0 16px;
+  gap: 6px var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
   opacity: 0.8;
 }
 .app-shell .insights .score-explain span {
@@ -897,7 +821,7 @@
   padding: 14px;
   border: 0;
   background: color-mix(in srgb, var(--primary) 5%, var(--workspace-canvas));
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .app-shell .insights .rule-insight > svg {
   flex-shrink: 0;
@@ -909,11 +833,11 @@
 .app-shell .insight-progress-value {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 2.5rem;
   letter-spacing: -0.06em;
   line-height: 1;
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-5);
 }
 .app-shell .insight-progress-value span {
   font-size: 0.75rem;
@@ -925,7 +849,7 @@
 }
 .app-shell .insights .progress-line {
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   line-height: 1.6;
 }
 .app-shell .insights .person {
@@ -933,7 +857,7 @@
 }
 .app-shell .insights .load-track {
   height: 4px;
-  margin: 8px 0;
+  margin: var(--space-2) 0;
 }
 @media (min-width: 1600px) {
   .app-shell .workspace-grid {

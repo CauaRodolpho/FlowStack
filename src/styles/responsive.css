@@ -150,10 +150,6 @@
     padding-left: 8px;
     padding-right: 8px;
   }
-  .auth-card {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
   [data-slot="dialog-content"] {
     max-width: calc(100% - 16px);
     padding: 20px 16px;
@@ -183,12 +179,6 @@
   }
   .metric-card {
     min-width: 195px;
-  }
-  .demo-alert-body {
-    grid-template-columns: 1fr;
-  }
-  .demo-alert-body > span {
-    margin-bottom: 4px;
   }
 }
 

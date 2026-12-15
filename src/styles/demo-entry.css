@@ -17,8 +17,8 @@
   letter-spacing: -0.04em;
 }
 .demo-brand-caption {
-  margin-left: 12px;
-  padding-left: 20px;
+  margin-left: var(--space-3);
+  padding-left: var(--space-5);
   border-left: 1px solid var(--workspace-line);
   font-size: 0.625rem;
   letter-spacing: 0.18em;
@@ -37,7 +37,7 @@
 .demo-portal .demo-heading > .demo-eyebrow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 0.625rem;
   letter-spacing: 0.15em;
   color: var(--workspace-muted);
@@ -49,7 +49,7 @@
   background: var(--primary);
 }
 .demo-portal .demo-heading h1 {
-  margin: 20px 0 16px;
+  margin: var(--space-5) 0 var(--space-4);
   font-size: clamp(2rem, 3.2vw, 2.65rem);
   font-weight: 550;
   line-height: 1.08;
@@ -72,11 +72,11 @@
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .demo-choices legend {
   width: 100%;
-  padding: 0 0 12px;
+  padding: 0 0 var(--space-3);
   color: var(--workspace-muted);
   font-size: 0.75rem;
 }
@@ -94,10 +94,10 @@
 .demo-choice-content {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) 19px;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: start;
   padding: 17px 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   border: 1px solid transparent;
   transition:
     background 150ms ease,
@@ -170,7 +170,7 @@
   margin-top: 22px;
   padding: 14px 18px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--primary);
   color: var(--primary-foreground);
   font: inherit;
@@ -190,7 +190,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--workspace-muted);
   font-size: 0.6875rem;
   line-height: 1.65;
@@ -257,7 +257,7 @@
     font-size: 2.1rem;
   }
   .demo-choice-content {
-    padding: 15px 12px;
+    padding: 15px var(--space-3);
     gap: 9px;
     grid-template-columns: 28px minmax(0, 1fr) 18px;
   }

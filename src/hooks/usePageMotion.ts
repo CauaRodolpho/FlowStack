@@ -11,7 +11,7 @@ export function usePageMotion(view: string) {
       "(prefers-reduced-motion: no-preference)",
       () => {
         const elements = scope.current?.querySelectorAll(
-          ".auth-brand,.auth-heading,.auth-card form,.demo-access,.demo-roles,.welcome-row,.metrics,.workspace-grid,.page-head,.project-grid,.team-summary,.team-grid,.report-metrics,.report-grid,.settings-grid,.task-page-list",
+          ".auth-heading,.welcome-row,.metrics,.workspace-grid,.page-head,.project-grid,.team-summary,.team-grid,.report-metrics,.report-grid,.settings-grid,.task-page-list",
         );
         if (elements?.length)
           gsap.from(elements, {

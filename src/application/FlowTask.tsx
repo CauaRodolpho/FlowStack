@@ -548,7 +548,11 @@ export default function Home() {
             setShowIntro(false);
           }}
         />
-        <Toaster richColors position="bottom-right" />
+        <Toaster
+          theme={lightTheme ? "light" : "dark"}
+          richColors
+          position="bottom-right"
+        />
       </>
     );
   return (
@@ -906,7 +910,11 @@ export default function Home() {
             setShowIntro(true);
           }}
         />
-        <Toaster richColors position="bottom-right" />
+        <Toaster
+          theme={lightTheme ? "light" : "dark"}
+          richColors
+          position="bottom-right"
+        />
       </main>
     </div>
   );

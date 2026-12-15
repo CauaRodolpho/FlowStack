@@ -25,6 +25,9 @@
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-badge: 0.3125rem;
   --shadow-panel: 0 14px 36px var(--ds-tone-365);
   --brand-soft: var(--ds-tone-366);
   --brand-text: var(--ds-tone-367);
@@ -37,6 +40,7 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
 }
@@ -69,4 +73,46 @@
   --success-text: var(--ds-tone-382);
   --warning-text: var(--ds-tone-383);
   --shadow-panel: 0 14px 36px var(--ds-tone-384);
+}
+
+/* Product surface roles; derived colors resolve within each theme. */
+:root {
+  --workspace-canvas: var(--ds-workspace-dark);
+  --workspace-sidebar: var(--ds-sidebar-dark);
+  --workspace-surface: var(--ds-surface-dark);
+  --workspace-hover: var(--ds-hover-dark);
+  --workspace-ink: var(--ds-ink-dark);
+  --workspace-muted: var(--ds-muted-dark);
+  --workspace-line: var(--ds-line-dark);
+  --workspace-panel: color-mix(
+    in srgb,
+    var(--workspace-surface) 65%,
+    var(--workspace-canvas)
+  );
+  --workspace-panel-edge: color-mix(
+    in srgb,
+    var(--workspace-line) 55%,
+    transparent
+  );
+}
+:root.flowtask-light,
+.app-shell.light,
+.auth-light {
+  --workspace-canvas: var(--ds-workspace-light);
+  --workspace-sidebar: var(--ds-sidebar-light);
+  --workspace-surface: var(--ds-surface-light);
+  --workspace-hover: var(--ds-hover-light);
+  --workspace-ink: var(--ds-ink-light);
+  --workspace-muted: var(--ds-muted-light);
+  --workspace-line: var(--ds-line-light);
+  --workspace-panel: color-mix(
+    in srgb,
+    var(--workspace-surface) 65%,
+    var(--workspace-canvas)
+  );
+  --workspace-panel-edge: color-mix(
+    in srgb,
+    var(--workspace-line) 55%,
+    transparent
+  );
 }
