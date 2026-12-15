@@ -62,8 +62,6 @@ O Desenvolvedor Júnior não conclui uma tarefa diretamente. A entrega é encami
 
 ## Arquitetura e decisões
 
-O [guia do design system](docs/DESIGN-SYSTEM.md) descreve as camadas de estilos, os tokens dos temas e as regras de manutenção da interface.
-
 ### Permissões por perfil
 
 Para representar diferentes responsabilidades sem adicionar um backend ao escopo, centralizei as permissões no Front-End. A interface exibe somente as ações disponíveis para o perfil selecionado, enquanto as transições de estado também validam quais mudanças podem ser realizadas.
