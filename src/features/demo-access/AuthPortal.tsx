@@ -24,6 +24,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { usePageMotion } from "@/src/hooks/usePageMotion";
+import { EnergyCircuits } from "./EnergyCircuits";
 import { writeStored } from "@/src/lib/storage";
 import type { Role } from "@/src/types/domain";
 export function AuthPortal({
@@ -104,21 +105,7 @@ export function AuthPortal({
         aria-hidden="true"
         data-paused={effectsPaused}
       >
-        <div className="auth-energy-particles">
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className="circuit circuit-left">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="circuit circuit-right">
-          <i />
-          <i />
-          <i />
-        </div>
+        <EnergyCircuits paused={effectsPaused} />
         <div className="dashboard-ghost ghost-left">
           <span>DO PLANO À ENTREGA</span>
           <strong>Flow.</strong>
