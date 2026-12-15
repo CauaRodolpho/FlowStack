@@ -147,19 +147,19 @@ Capturas da aplicação publicada, feitas em dezembro de 2026 com dados demonstr
 
 Visão geral do projeto, indicadores e tarefas organizadas pelas quatro etapas do trabalho.
 
-![Workspace do FlowTask com indicadores e quadro Kanban](docs/images/flowtask-kanban.jpg)
+![Workspace do FlowTask com indicadores e quadro Kanban](docs/images/flowtask-kanban.png)
 
 ### Relatórios
 
 Distribuição das tarefas, entregas recentes, foco registrado e pontos de atenção do projeto selecionado.
 
-![Relatórios do FlowTask com distribuição do trabalho e progresso das entregas](docs/images/flowtask-relatorios.jpg)
+![Relatórios do FlowTask com distribuição do trabalho e progresso das entregas](docs/images/flowtask-relatorios.png)
 
 ### Equipe
 
 Integrantes, responsabilidades e capacidade planejada para apoiar a distribuição do trabalho.
 
-![Tela de equipe do FlowTask com integrantes e capacidade planejada](docs/images/flowtask-equipe.jpg)
+![Tela de equipe do FlowTask com integrantes e capacidade planejada](docs/images/flowtask-equipe.png)
 
 ## Autor e uso
 
