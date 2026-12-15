@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -13,6 +14,8 @@ import {
   LockKeyhole,
   Mail,
   Moon,
+  Pause,
+  Play,
   ShieldCheck,
   Sun,
   UserRound,
@@ -41,6 +44,7 @@ export function AuthPortal({
   const [confirm, setConfirm] = useState("");
   const [accessAlert, setAccessAlert] = useState(false);
   const [highlightDemos, setHighlightDemos] = useState(false);
+  const [effectsPaused, setEffectsPaused] = useState(false);
   const demoRef = useRef<HTMLDivElement>(null);
 
   function submit(event: React.FormEvent) {
@@ -94,6 +98,50 @@ export function AuthPortal({
       >
         {lightTheme ? <Moon size={18} /> : <Sun size={18} />}
         <span>{lightTheme ? "Escuro" : "Claro"}</span>
+      </button>
+      <div
+        className="auth-corner-art"
+        aria-hidden="true"
+        data-paused={effectsPaused}
+      >
+        <div className="circuit circuit-left">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="circuit circuit-right">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="dashboard-ghost ghost-left">
+          <span>DO PLANO À ENTREGA</span>
+          <strong>Flow.</strong>
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="dashboard-ghost ghost-right">
+          <span>TRABALHO EM MOVIMENTO</span>
+          <div>
+            {[38, 67, 48, 83, 61].map((height) => (
+              <i key={height} style={{ height: `${height}%` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <button
+        className="auth-motion-toggle"
+        onClick={() => setEffectsPaused((paused) => !paused)}
+        aria-label={
+          effectsPaused
+            ? "Retomar animações de fundo"
+            : "Pausar animações de fundo"
+        }
+        aria-pressed={effectsPaused}
+      >
+        {effectsPaused ? <Play size={14} /> : <Pause size={14} />}
+        <span>{effectsPaused ? "Retomar efeitos" : "Pausar efeitos"}</span>
       </button>
       <aside className="auth-intro">
         <p className="eyebrow">Um espaço para fazer acontecer</p>
@@ -229,23 +277,29 @@ export function AuthPortal({
       <Dialog open={accessAlert} onOpenChange={setAccessAlert}>
         <DialogContent className="demo-alert">
           <DialogHeader>
-            <DialogTitle>Use um acesso demonstrativo</DialogTitle>
+            <DialogTitle>Este é um espaço de demonstração</DialogTitle>
           </DialogHeader>
           <div className="demo-alert-body">
             <span>
               <ShieldCheck size={21} />
             </span>
-            <p>
-              Este projeto ainda não possui autenticação com backend. Para
-              explorar as permissões e funcionalidades, escolha uma das contas
-              demonstrativas disponíveis.
-            </p>
+            <DialogDescription>
+              O FlowTask não possui login real. Para começar, crie uma conta
+              demonstrativa neste navegador ou escolha um perfil de exemplo.
+              Nenhuma senha é enviada a um servidor ou salva.
+            </DialogDescription>
           </div>
           <div className="demo-alert-actions">
-            <Button variant="outline" onClick={() => setAccessAlert(false)}>
-              Entendi
+            <Button
+              onClick={() => {
+                setAccessAlert(false);
+                setMode("register");
+              }}
+            >
+              Criar conta demonstrativa
             </Button>
             <Button
+              variant="outline"
               onClick={() => {
                 setAccessAlert(false);
                 setHighlightDemos(true);
@@ -262,7 +316,7 @@ export function AuthPortal({
                 );
               }}
             >
-              Ver contas demonstrativas
+              Escolher um perfil
             </Button>
           </div>
         </DialogContent>

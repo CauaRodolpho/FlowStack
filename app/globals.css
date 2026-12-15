@@ -9,6 +9,7 @@
 @import "../src/styles/components.css";
 @import "../src/styles/mobile.css";
 @import "../src/styles/workspace.css";
+@import "../src/styles/auth-corners.css";
 
 @theme inline {
   --color-ds-dialog: var(--ds-dialog);
