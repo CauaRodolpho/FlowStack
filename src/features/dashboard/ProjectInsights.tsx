@@ -1,6 +1,6 @@
 import { Progress } from "@/components/ui/progress";
 import { Person, Signal } from "@/src/components/summary";
-import { formatDate } from "@/src/lib/domain";
+import { formatDate, localDate } from "@/src/lib/domain";
 import type { Project, Task, TeamMemberData } from "@/src/types/domain";
 import {
   AlertTriangle,
@@ -92,6 +92,13 @@ export function ProjectInsights({
           />
         </div>
         <div className="score-explain">
+          <span>
+            –
+            {tasks.filter(
+              (task) => task.column !== "done" && task.due < localDate(),
+            ).length * 6}{" "}
+            atrasos
+          </span>
           <span>–{blockedCount * 12} bloqueios</span>
           <span>–{highOpen * 4} prioridades altas</span>
           <span>–{reviewCount * 2} em revisão</span>

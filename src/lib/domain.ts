@@ -145,7 +145,7 @@ export function calculateProjectProgress(tasks: Task[]) {
       )
     : 0;
 }
-export function projectMetrics(tasks: Task[]) {
+export function projectMetrics(tasks: Task[], today = localDate()) {
   const blocked = tasks.filter(
     (t) =>
       t.blockedBy && tasks.find((d) => d.id === t.blockedBy)?.column !== "done",
@@ -154,11 +154,18 @@ export function projectMetrics(tasks: Task[]) {
     (t) => t.priority === "Alta" && t.column !== "done",
   ).length;
   const review = tasks.filter((t) => t.column === "review").length;
+  const overdue = tasks.filter(
+    (t) => t.column !== "done" && t.due < today,
+  ).length;
   return {
     blocked,
     high,
     review,
-    health: Math.max(0, 100 - blocked * 12 - high * 4 - review * 2),
+    overdue,
+    health: Math.max(
+      0,
+      100 - blocked * 12 - high * 4 - review * 2 - overdue * 6,
+    ),
     progress: calculateProjectProgress(tasks),
   };
 }

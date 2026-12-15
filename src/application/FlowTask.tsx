@@ -1,6 +1,7 @@
 "use client";
 import { useFocusTimer } from "@/src/hooks/useFocusTimer";
-import { defaults, useWorkspace } from "@/src/hooks/useWorkspace";
+import { useWorkspace } from "@/src/hooks/useWorkspace";
+import { createDemoWorkspace } from "@/src/lib/demo-workspace";
 import {
   canUpdateTask,
   localDate,
@@ -394,9 +395,10 @@ export default function Home() {
     )
       return;
     setHistory((current) => [...current.slice(-9), tasks]);
-    setTasks(defaults.tasks);
-    setProjects(defaults.projects);
-    setTeamMembers(defaults.teamMembers);
+    const freshDemo = createDemoWorkspace();
+    setTasks(freshDemo.tasks);
+    setProjects(freshDemo.projects);
+    setTeamMembers(freshDemo.teamMembers);
     setNotificationsByRole({ junior: [], lead: [], admin: [] });
     setReadByRole({ junior: [], lead: [], admin: [] });
     setHistory([]);
@@ -622,21 +624,21 @@ export default function Home() {
                   icon={<ListTodo />}
                   label="Tarefas ativas"
                   value={String(projectTasks.length - done)}
-                  delta="No projeto selecionado"
+                  delta="Projeto inteiro, todos os responsáveis"
                   tone="blue"
                 />
                 <Metric
                   icon={<CheckCircle2 />}
                   label="Concluídas"
                   value={String(done)}
-                  delta="Entregas aprovadas"
+                  delta="Projeto inteiro: entregas aprovadas"
                   tone="green"
                 />
                 <Metric
                   icon={<Clock3 />}
                   label="Em atraso"
                   value={String(overdue)}
-                  delta="Requer atenção"
+                  delta="Projeto inteiro: requer atenção"
                   tone="red"
                 />
                 <Metric
@@ -647,6 +649,11 @@ export default function Home() {
                   tone="violet"
                 />
               </div>
+              <p className="subtle" role="status">
+                {role === "junior"
+                  ? `Sua lista: ${filtered.length} tarefas visíveis. Os indicadores acima resumem todas as ${projectTasks.length} tarefas do projeto.`
+                  : `Lista atual: ${filtered.length} de ${projectTasks.length} tarefas do projeto, conforme os filtros.`}
+              </p>
               <div className="workspace-grid">
                 <ProjectBoard
                   project={activeProject}

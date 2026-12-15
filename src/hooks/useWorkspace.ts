@@ -7,6 +7,7 @@ import {
   initialTeamMembers,
 } from "../data/demo-data";
 import { normalizeWorkspace, workspaceSchema } from "../lib/domain";
+import { createDemoWorkspace } from "../lib/demo-workspace";
 import { readStored, writeStored } from "../lib/storage";
 import type {
   NotificationPreferences,
@@ -16,12 +17,7 @@ import type {
   Task,
   TeamMemberData,
 } from "../types/domain";
-export const defaults = normalizeWorkspace({
-  tasks: initialTasks,
-  projects: initialProjects,
-  teamMembers: initialTeamMembers,
-  activeProjectId: "ecommerce",
-});
+export const defaults = createDemoWorkspace();
 export function useWorkspace() {
   const [tasks, setTasks] = useState<Task[]>(defaults.tasks);
   const [teamMembers, setTeamMembers] = useState<TeamMemberData[]>(
@@ -55,7 +51,10 @@ export function useWorkspace() {
     window.addEventListener("flowtask-storage-error", report);
     let data = readStored("flowtask-workspace-v2", workspaceSchema, defaults);
     try {
-      if (!localStorage.getItem("flowtask-workspace-v2")) {
+      if (
+        !localStorage.getItem("flowtask-workspace-v2") &&
+        localStorage.getItem("flowtask-tasks")
+      ) {
         data = normalizeWorkspace({
           tasks: JSON.parse(
             localStorage.getItem("flowtask-tasks") ||

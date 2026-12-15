@@ -114,7 +114,7 @@ export function AuthPortal({
         <i />
       </div>
       <div className="dashboard-ghost ghost-right">
-        <span>PRODUÇÃO</span>
+        <span>DEMONSTRAÇÃO LOCAL</span>
         <div>
           {[38, 67, 48, 83, 61].map((n) => (
             <i key={n} style={{ height: `${n}%` }} />

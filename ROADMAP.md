@@ -1,6 +1,6 @@
 # Roadmap — FlowTask
 
-**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** planejado; documentação não equivale à implementação.
+**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
 [Aplicação na Vercel](https://flowstack-ivory.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
 
@@ -78,3 +78,13 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 `pnpm typecheck`, `pnpm lint`, `pnpm format:check` e `pnpm build`. A raiz ainda não tem script `test`; criá-lo para regras e transições.
 
 Os comandos foram conferidos nos manifests. Esta rodada documental não executou novamente builds e suítes de todas as aplicações.
+
+## Execução de 14/12/2026
+
+Escopo dos indicadores identificado; novas datas relativas no início/restauração; atrasos entram no score; demo local explícita; Fechar traduzido; configuração opcional Sites não quebra clone limpo.
+
+4 testes de datas, backups e papéis; typecheck e lint; build Next de produção passou.
+
+Permissões são simulação frontend. Backend real fora do escopo da rodada. Testes físicos de toque, undo/importação pela interface continuam pendentes.
+
+Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.
