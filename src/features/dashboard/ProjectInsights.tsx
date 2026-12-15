@@ -6,7 +6,6 @@ import {
   AlertTriangle,
   CircleDot,
   Clock3,
-  MoreHorizontal,
   Sparkles,
   Target,
   Users,
@@ -44,13 +43,12 @@ export function ProjectInsights({
             </span>
             <h2>Radar do projeto</h2>
           </div>
-          <MoreHorizontal size={18} aria-hidden="true" />
         </div>
         <div className="health-score">
           <div
             className="score-ring"
             style={{
-              background: `conic-gradient(#e5485d 0 ${healthScore}%,#1c2840 ${healthScore}%)`,
+              background: `conic-gradient(var(--primary) 0 ${healthScore}%,var(--workspace-line) ${healthScore}%)`,
             }}
           >
             <span>{healthScore}</span>
@@ -125,7 +123,11 @@ export function ProjectInsights({
           </div>
           <span>{progress}%</span>
         </div>
-        <Progress value={progress} />
+        <div className="insight-progress-value">
+          {progress}
+          <span>% concluído</span>
+        </div>
+        <Progress value={progress} aria-label="Progresso do projeto" />
         <div className="progress-line">
           <span>
             {done} de {tasks.length} tarefas

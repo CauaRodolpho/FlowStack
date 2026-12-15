@@ -622,3 +622,142 @@
     margin-top: 24px;
   }
 }
+
+/* Insights follow available space rather than squeezing three unequal panels. */
+.app-shell .insights {
+  min-width: 0;
+  gap: 0 32px;
+  align-items: start;
+}
+.app-shell .insight-card {
+  min-width: 0;
+  padding: 24px 0;
+}
+.app-shell .insights .card-title {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.app-shell .insights .card-title > div {
+  min-width: 0;
+}
+.app-shell .insights .card-title button {
+  flex-shrink: 0;
+}
+.app-shell .insights .score-ring {
+  flex: 0 0 66px;
+}
+.app-shell .insights .score-ring::after {
+  background: var(--workspace-canvas);
+}
+.app-shell .insights .health-score {
+  padding-bottom: 16px;
+}
+.app-shell .insights .signal {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 9px 0;
+}
+.app-shell .insights .signal > span svg {
+  width: 17px;
+  height: 17px;
+}
+.app-shell .insights .signal strong {
+  text-align: right;
+}
+.app-shell .insights .score-explain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 18px;
+}
+.app-shell .insights .score-explain span {
+  padding: 0;
+  background: transparent;
+  color: var(--workspace-muted);
+  text-align: left;
+}
+.app-shell .insights .rule-insight {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--workspace-line);
+  border-radius: 0;
+}
+.app-shell .insights .rule-insight > svg {
+  flex-shrink: 0;
+}
+.app-shell .insights .rule-insight p {
+  line-height: 1.7;
+  color: var(--workspace-muted);
+}
+.app-shell .insight-progress-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 2.5rem;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 0 0 20px;
+}
+.app-shell .insight-progress-value span {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  color: var(--workspace-muted);
+}
+.app-shell .insights .progress-card .card-title > span {
+  display: none;
+}
+.app-shell .insights .progress-line {
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: 1.6;
+}
+.app-shell .insights .person {
+  margin: 18px 0 0;
+}
+.app-shell .insights .load-track {
+  height: 4px;
+  margin: 8px 0;
+}
+@media (min-width: 1600px) {
+  .app-shell .workspace-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
+  }
+  .app-shell .insights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 861px) and (max-width: 1599px) {
+  .app-shell .insights {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    border-top: 1px solid var(--workspace-line);
+  }
+  .app-shell .insights .health-card {
+    grid-row: span 2;
+    padding-right: 28px;
+    border-right: 1px solid var(--workspace-line);
+  }
+  .app-shell .insights .team-card {
+    border-top: 1px solid var(--workspace-line);
+  }
+}
+@media (max-width: 860px) {
+  .app-shell .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .insights {
+    border-top: 1px solid var(--workspace-line);
+  }
+  .app-shell .insights .insight-card + .insight-card {
+    border-top: 1px solid var(--workspace-line);
+  }
+}
+@media (max-width: 380px) {
+  .app-shell .insights .signal {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .app-shell .insights .signal strong {
+    grid-column: 2;
+    text-align: left;
+  }
+}
