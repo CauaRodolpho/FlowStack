@@ -90,6 +90,9 @@ export default function Home() {
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
   const [activeView, setActiveView] = useState("board");
   const [activeNav, setActiveNav] = useState<WorkspaceSection>("Visão geral");
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [activeNav]);
 
   const { confirm, confirmation } = useConfirmation();
   const [history, setHistory] = useState<Task[][]>([]);
