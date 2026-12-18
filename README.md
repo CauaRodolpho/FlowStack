@@ -16,11 +16,9 @@ A aplicação funciona inteiramente no navegador. Nesta versão, os dados são d
 
 ## Demonstração
 
-- **Aplicação:** [Acessar o FlowTask](https://flowstack-ivory.vercel.app/)
-- **Repositório:** [FlowStack no GitHub](https://github.com/CauaRodolpho/FlowStack)
-- **Portfólio:** [Cauã Rodolpho — Front-End](https://portifolio-caua-rodolpho-hazel.vercel.app/)
-
-Escolha **Júnior**, **Tech Lead** ou **Administrador** e clique em **Explorar** para abrir o workspace. A demonstração dispensa e-mail, senha e cadastro. Cada perfil apresenta ações e responsabilidades diferentes.
+1. Escolha **Tech Lead** e clique em **Explorar**.
+2. No quadro, localize uma tarefa em revisão e confira quem é responsável por ela.
+3. Abra **Equipe** para comparar a carga dos integrantes e **Relatórios** para ver a distribuição por etapa.
 
 ## Funcionalidades
 
@@ -60,7 +58,7 @@ O Desenvolvedor Júnior não conclui uma tarefa diretamente. A entrega é encami
 | Lucide React     | Ícones da aplicação                                  |
 | LocalStorage     | Persistência local sem necessidade de backend        |
 
-## Arquitetura e decisões
+## Arquitetura
 
 ### Permissões por perfil
 
@@ -100,7 +98,7 @@ pnpm test:design
 pnpm build
 ```
 
-## Organização do código
+### Organização do código
 
 ```text
 app/                       entrada da aplicação e estilos globais
@@ -123,11 +121,7 @@ Os testes automatizados cobrem datas dos exemplos, cálculo de saúde do projeto
 
 A entrada nos três perfis foi conferida na interface, assim como a apresentação em celular e tablet. Essas verificações complementam a análise de tipos, o lint e o build; não representam uma auditoria de segurança ou autorização no servidor.
 
-## Escopo atual
-
-O FlowTask é uma demonstração Front-End. A tela inicial seleciona perfis fictícios, as permissões são simuladas no navegador e os dados não são sincronizados entre dispositivos. Essa escolha mantém o foco em interface, regras de interação, organização do código e experiência do usuário.
-
-Em uma aplicação de produção, autenticação, autorização e persistência precisariam ser validadas por um servidor.
+As permissões são simuladas no navegador. Uma versão multiusuário precisaria de autenticação, autorização e persistência no servidor.
 
 ## Minha contribuição e aprendizados
 
@@ -139,7 +133,7 @@ Durante o desenvolvimento, validei os fluxos diretamente na interface e adaptei 
 
 Utilizei inteligência artificial como apoio à pesquisa, à implementação, à revisão de código e à investigação de problemas. As alterações foram orientadas pelos objetivos do projeto e verificadas com testes automatizados, análise de tipos e revisão da interface. Esse processo faz parte do aprendizado e não substitui a responsabilidade sobre o código publicado.
 
-## Por dentro do FlowTask
+## Galeria
 
 Capturas da aplicação publicada, feitas em dezembro de 2026 com dados demonstrativos. A aparência dos indicadores depende das tarefas salvas no navegador.
 
@@ -161,10 +155,10 @@ Integrantes, responsabilidades e capacidade planejada para apoiar a distribuiç�
 
 ![Tela de equipe do FlowTask com integrantes e capacidade planejada](docs/images/flowtask-equipe.png)
 
-## Autor e uso
+## Autor e contato
 
 **Cauã Rodolpho** · Desenvolvedor Front-End
 
-[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [E-mail](mailto:cauarodolpho@gmail.com)
 
 Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
